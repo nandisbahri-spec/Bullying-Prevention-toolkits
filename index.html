@@ -1,0 +1,2537 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="artifact-type" content="narrative">
+  <meta name="design-style" content="vitals">
+  <title>Panduan &amp; Toolkit Pencegahan Bullying di Sekolah dan Pondok Pesantren</title>
+  <link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400;1,700&family=Figtree:wght@300..900&display=swap" rel="stylesheet">
+  <script src="https://cdn.jsdelivr.net/npm/scrollama@3.2.0/build/scrollama.min.js"></script>
+  <style>
+    :root {
+      color-scheme: light;
+
+      /* 1. Vitals style tokens */
+      --background: #ffffff;
+      --surface-container-low: #f1f7f8;
+      --surface-container: #e3f1f3;
+      --surface-container-high: #d5e9ec;
+
+      --on-surface: #1b2b33;
+      --on-surface-variant: #46585f;
+
+      --outline: #7b9198;
+      --outline-variant: #d5e3e5;
+
+      --primary: #0f7c8a;
+      --on-primary: #ffffff;
+      --primary-container: #e3f1f3;
+      --on-primary-container: #0a5560;
+      --secondary: #1d5e3a;
+      --tertiary: #2e7d4f;
+      --error: #b3261e;
+      --on-error: #ffffff;
+
+      --data-1: #0f7c8a;
+      --data-2: #2e7d4f;
+      --data-3: #b86e00;
+      --data-4: #5c5fb0;
+      --data-context: #b8c7ca;
+
+      --font-headline: 'Figtree', sans-serif;
+      --font-body: 'Atkinson Hyperlegible', sans-serif;
+      --font-label: 'Figtree', sans-serif;
+
+      --rounded: 0.625rem;
+      --rounded-lg: 0.875rem;
+      --rounded-full: 9999px;
+
+      --top-bar: 6px solid var(--primary);
+      --status-bar-width: 4px;
+      --card-border: 1px solid var(--outline-variant);
+      --card-lift: 0 1px 2px rgb(27 43 51 / 0.05), 0 6px 16px rgb(27 43 51 / 0.05);
+
+      /* 2. Extended semantic & interactive tokens */
+      --positive: #2e7d4f;
+      --warning: #b86e00;
+      --on-warning-container: #6b3f00;
+      --warning-container: #fdf2dc;
+      --error-container: #fbeae9;
+      --positive-container: #e4f3ea;
+      --primary-hover: #0b636e;
+      --focus: #0f7c8a;
+      --range-band-fill: rgb(46 125 79 / 0.12);
+      --panel-shadow: 0 8px 24px rgb(27 43 51 / 0.06);
+
+      /* 3. Narrative type scale */
+      --display-size: clamp(2.15rem, 1.4rem + 3vw, 3.35rem);
+      --headline-size: clamp(1.625rem, 1.2rem + 1.5vw, 2.25rem);
+      --subhead-size: clamp(1.1875rem, 1.05rem + 0.45vw, 1.375rem);
+      --body-size: clamp(1.0625rem, 1rem + 0.2vw, 1.125rem);
+      --label-size: clamp(0.75rem, 0.72rem + 0.15vw, 0.8125rem);
+
+      /* 4. Spacing scale (4pt base) */
+      --space-xs: 0.25rem;
+      --space-sm: 0.5rem;
+      --space-md: 1rem;
+      --space-lg: 1.5rem;
+      --space-xl: 2.5rem;
+      --space-2xl: 4rem;
+      --space-3xl: 6rem;
+
+      /* 5. Motion */
+      --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+      --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+      --dur-micro: 120ms;
+      --dur-short: 220ms;
+      --dur-long: 420ms;
+    }
+
+    /* Base reset */
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body {
+      overflow-x: clip;
+      margin: 0;
+      padding: 0;
+      background: var(--background);
+      color: var(--on-surface);
+      font-family: var(--font-body);
+      font-size: var(--body-size);
+      line-height: 1.62;
+      scroll-behavior: smooth;
+    }
+    header { position: static !important; }
+
+    button, input, select, textarea {
+      font-family: inherit;
+      font-size: inherit;
+    }
+
+    a {
+      color: var(--primary);
+      text-decoration: underline;
+      text-underline-offset: 3px;
+      text-decoration-thickness: 1.5px;
+      transition: text-decoration-thickness var(--dur-micro) var(--ease-out), color var(--dur-micro) var(--ease-out);
+    }
+    a:hover {
+      color: var(--primary-hover);
+      text-decoration-thickness: 3px;
+    }
+    :focus-visible {
+      outline: 3px solid var(--focus);
+      outline-offset: 2px;
+    }
+
+    /* Page wrapper preserving B5 editorial measure & scrollytelling sticky compatibility */
+    .page-shell {
+      border-top: var(--top-bar);
+      min-height: 100vh;
+    }
+    .b5-container {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 0 var(--space-lg);
+      overflow-x: clip;
+    }
+    .b5-reading-measure {
+      max-width: 68ch;
+    }
+    .b5-sheet-band {
+      background: var(--surface-container-low);
+      padding: var(--space-2xl) 0;
+      border-top: var(--card-border);
+      border-bottom: var(--card-border);
+    }
+    .section-block {
+      padding: var(--space-2xl) 0;
+    }
+    .section-block + .section-block {
+      border-top: var(--card-border);
+    }
+
+    /* Typography */
+    h1, h2, h3, h4 {
+      font-family: var(--font-headline);
+      color: var(--on-surface);
+      margin: 0;
+    }
+    .kicker {
+      display: inline-block;
+      font-family: var(--font-label);
+      font-weight: 700;
+      font-size: var(--label-size);
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--primary);
+      margin-bottom: var(--space-sm);
+    }
+    .title {
+      font-size: var(--display-size);
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      line-height: 1.08;
+      max-width: 24ch;
+    }
+    .section-heading {
+      font-size: var(--headline-size);
+      font-weight: 800;
+      letter-spacing: -0.015em;
+      line-height: 1.14;
+      margin-bottom: var(--space-sm);
+    }
+    .subhead {
+      font-size: var(--subhead-size);
+      font-weight: 700;
+      line-height: 1.25;
+      margin-bottom: var(--space-xs);
+    }
+    .lede {
+      font-size: clamp(1.125rem, 1.05rem + 0.35vw, 1.25rem);
+      line-height: 1.58;
+      color: var(--on-surface-variant);
+      max-width: 62ch;
+      margin: var(--space-md) 0 var(--space-lg);
+    }
+    p {
+      margin: 0 0 var(--space-md);
+      max-width: 66ch;
+    }
+    p:last-child { margin-bottom: 0; }
+    .tabular {
+      font-variant-numeric: tabular-nums;
+    }
+
+    /* Header & B5 Document Index */
+    .doc-header {
+      padding: var(--space-xl) 0 var(--space-lg);
+      border-bottom: var(--card-border);
+    }
+    .b5-meta-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: var(--space-sm) var(--space-md);
+      margin-bottom: var(--space-md);
+    }
+    .chip {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      font-family: var(--font-label);
+      font-weight: 600;
+      font-size: var(--label-size);
+      padding: var(--space-xs) var(--space-md);
+      border-radius: var(--rounded-full);
+      background: var(--positive-container);
+      color: var(--secondary);
+      line-height: 1.3;
+    }
+    .chip[data-status="info"] {
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+    }
+    .chip[data-status="warn"] {
+      background: var(--warning-container);
+      color: var(--on-warning-container);
+    }
+    .chip[data-status="alert"] {
+      background: var(--error-container);
+      color: var(--error);
+    }
+    .meta-note {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+      font-weight: 600;
+    }
+
+    /* Quick chapter nav (non-sticky static strip) */
+    .toc-strip {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      margin-top: var(--space-lg);
+    }
+    .toc-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      padding: var(--space-sm) var(--space-md);
+      min-height: 44px;
+      border-radius: var(--rounded);
+      border: var(--card-border);
+      background: var(--surface-container-low);
+      color: var(--on-surface);
+      font-family: var(--font-label);
+      font-weight: 600;
+      font-size: var(--label-size);
+      text-decoration: none;
+      transition: background-color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out);
+    }
+    .toc-pill:hover {
+      background: var(--surface-container);
+      border-color: var(--primary);
+      color: var(--on-primary-container);
+      text-decoration: none;
+    }
+    .toc-num {
+      color: var(--primary);
+      font-weight: 800;
+    }
+
+    /* Key figures row (status-card treatment) */
+    .metrics-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(220px, 100%), 1fr));
+      gap: var(--space-md);
+      margin-top: var(--space-xl);
+    }
+    .status-card {
+      background: var(--background);
+      border: var(--card-border);
+      border-left: var(--status-bar-width) solid var(--primary);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md) var(--space-lg);
+      box-shadow: var(--card-lift);
+    }
+    .status-card[data-status="ok"] { border-left-color: var(--tertiary); }
+    .status-card[data-status="warn"] { border-left-color: var(--warning); }
+    .status-card[data-status="alert"] { border-left-color: var(--error); }
+
+    .metric-label {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--on-surface-variant);
+      margin-bottom: var(--space-xs);
+    }
+    .metric-value {
+      font-family: var(--font-headline);
+      font-size: clamp(1.65rem, 1.3rem + 1.1vw, 2.1rem);
+      font-weight: 800;
+      line-height: 1.1;
+      color: var(--on-surface);
+      font-variant-numeric: tabular-nums;
+      margin-bottom: var(--space-xs);
+    }
+    .metric-caption {
+      font-size: 0.9375rem;
+      line-height: 1.45;
+      color: var(--on-surface-variant);
+      margin: 0;
+    }
+    .metric-caption.is-ok { color: var(--secondary); font-weight: 700; }
+    .metric-caption.is-alert { color: var(--error); font-weight: 700; }
+
+    /* ══ PIN CORE (Scrollytelling) ═══════════════════════════════════════════ */
+    .scrolly-intro {
+      padding: var(--space-xl) 0 var(--space-md);
+    }
+    .scrolly {
+      display: grid;
+      grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
+      gap: var(--space-xl);
+      align-items: start;
+    }
+    .scrolly-graphic {
+      position: sticky;
+      top: 0;
+      height: 100vh;
+      display: grid;
+      place-items: center;
+      margin: 0;
+      padding: var(--space-md) 0;
+    }
+    .steps {
+      padding: 16vh 0 28vh;
+    }
+    .step {
+      min-height: 76vh;
+      display: grid;
+      align-content: center;
+    }
+    @media (max-width: 860px) {
+      .scrolly {
+        grid-template-columns: 1fr;
+      }
+      .scrolly-graphic {
+        height: auto;
+        min-height: 430px;
+        position: sticky;
+        top: 0;
+        background: var(--background);
+        z-index: 2;
+        padding: var(--space-sm) 0;
+        border-bottom: var(--card-border);
+      }
+      .steps {
+        padding: 4vh 0 10vh;
+      }
+      .step {
+        min-height: 58vh;
+      }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+    }
+    /* ══ end PIN CORE ═════════════════════════════════════════════════════════ */
+
+    /* Scrollytelling Visual Board */
+    .scrolly-board {
+      width: 100%;
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      box-shadow: var(--panel-shadow);
+    }
+    .board-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--space-sm);
+      margin-bottom: var(--space-md);
+      padding-bottom: var(--space-sm);
+      border-bottom: var(--card-border);
+    }
+    .board-title {
+      font-family: var(--font-headline);
+      font-weight: 700;
+      font-size: 1rem;
+      color: var(--on-surface);
+    }
+    .board-progress {
+      height: 6px;
+      width: 100%;
+      background: var(--outline-variant);
+      border-radius: var(--rounded-full);
+      overflow: hidden;
+      margin-bottom: var(--space-md);
+    }
+    .board-progress-fill {
+      height: 100%;
+      width: 16.6%;
+      background: var(--primary);
+      border-radius: var(--rounded-full);
+      transition: width var(--dur-long) var(--ease-out);
+    }
+    .scrolly-svg-wrap {
+      background: var(--background);
+      border: var(--card-border);
+      border-radius: var(--rounded);
+      padding: var(--space-sm);
+      min-height: 310px;
+      display: grid;
+      place-items: center;
+    }
+    .scrolly-svg {
+      width: 100%;
+      height: auto;
+      display: block;
+    }
+    .scrolly-layer {
+      opacity: 0;
+      transition: opacity var(--dur-long) var(--ease-out), transform var(--dur-long) var(--ease-out);
+      pointer-events: none;
+    }
+    .scrolly-layer.is-shown {
+      opacity: 1;
+      pointer-events: auto;
+    }
+    .board-caption {
+      margin-top: var(--space-md);
+      font-size: 0.9375rem;
+      color: var(--on-surface-variant);
+      line-height: 1.5;
+    }
+    .board-caption strong {
+      color: var(--on-surface);
+    }
+
+    /* Scrollytelling Step Cards */
+    .step-card {
+      background: var(--background);
+      border: var(--card-border);
+      border-left: var(--status-bar-width) solid var(--outline-variant);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      opacity: 0.45;
+      transform: translateY(10px);
+      transition: opacity var(--dur-long) var(--ease-out), transform var(--dur-long) var(--ease-out), border-color var(--dur-short) var(--ease-out), box-shadow var(--dur-short) var(--ease-out);
+    }
+    .step.is-active .step-card {
+      opacity: 1;
+      transform: translateY(0);
+      border-left-color: var(--primary);
+      box-shadow: var(--card-lift);
+    }
+    .step-idx {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--primary);
+      margin-bottom: var(--space-xs);
+    }
+    .step-card h3 {
+      font-size: var(--subhead-size);
+      font-weight: 800;
+      margin-bottom: var(--space-sm);
+    }
+    .step-card p {
+      font-size: 1rem;
+      color: var(--on-surface-variant);
+      margin-bottom: var(--space-sm);
+    }
+    .step-highlight {
+      background: var(--surface-container-low);
+      border-radius: var(--rounded);
+      padding: var(--space-sm) var(--space-md);
+      font-size: 0.9375rem;
+      color: var(--on-surface);
+      font-weight: 700;
+    }
+
+    /* Buttons & Controls */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: var(--space-xs);
+      min-height: 44px;
+      padding: var(--space-sm) var(--space-lg);
+      border-radius: var(--rounded);
+      font-family: var(--font-label);
+      font-weight: 600;
+      font-size: 0.9375rem;
+      cursor: pointer;
+      border: 1px solid transparent;
+      transition: background-color var(--dur-micro) var(--ease-out), color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out);
+    }
+    .btn-primary {
+      background: var(--primary);
+      color: var(--on-primary);
+    }
+    .btn-primary:hover { background: var(--primary-hover); }
+    .btn-secondary {
+      background: var(--background);
+      color: var(--primary);
+      border-color: var(--primary);
+    }
+    .btn-secondary:hover {
+      background: var(--surface-container-low);
+    }
+    .btn-pill {
+      min-height: 44px;
+      padding: var(--space-xs) var(--space-md);
+      border-radius: var(--rounded-full);
+      border: var(--card-border);
+      background: var(--background);
+      color: var(--on-surface);
+      font-family: var(--font-label);
+      font-weight: 600;
+      font-size: var(--label-size);
+      cursor: pointer;
+      transition: background-color var(--dur-micro) var(--ease-out), color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out);
+    }
+    .btn-pill:hover {
+      background: var(--surface-container-low);
+      border-color: var(--primary);
+    }
+    .btn-pill.is-selected,
+    .btn-pill[aria-pressed="true"] {
+      background: var(--primary);
+      color: var(--on-primary);
+      border-color: var(--primary);
+    }
+    .btn[disabled] {
+      opacity: 0.5;
+      cursor: not-allowed;
+    }
+
+    /* Interactive Section 2: Diagnostic Simulator */
+    .split-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr);
+      gap: var(--space-lg);
+      align-items: start;
+      margin-top: var(--space-lg);
+    }
+    .panel {
+      background: var(--background);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      box-shadow: var(--card-lift);
+    }
+    .toggle-list {
+      display: grid;
+      gap: var(--space-sm);
+      margin: var(--space-md) 0;
+    }
+    .criteria-row {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: var(--space-md);
+      padding: var(--space-md);
+      border: var(--card-border);
+      border-radius: var(--rounded);
+      background: var(--surface-container-low);
+      cursor: pointer;
+      transition: background-color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out);
+    }
+    .criteria-row.is-checked {
+      background: var(--surface-container);
+      border-color: var(--primary);
+    }
+    .criteria-row input[type="checkbox"] {
+      width: 22px;
+      height: 22px;
+      accent-color: var(--primary);
+      flex-shrink: 0;
+      margin-top: 2px;
+      cursor: pointer;
+    }
+    .criteria-text strong {
+      display: block;
+      font-family: var(--font-headline);
+      font-size: 1rem;
+      color: var(--on-surface);
+    }
+    .criteria-text span {
+      display: block;
+      font-size: 0.9375rem;
+      color: var(--on-surface-variant);
+      margin-top: 2px;
+    }
+    .field-group {
+      margin-top: var(--space-md);
+    }
+    .field-label {
+      display: block;
+      font-family: var(--font-label);
+      font-weight: 700;
+      font-size: 0.9375rem;
+      color: var(--on-surface);
+      margin-bottom: var(--space-xs);
+    }
+    .field-select {
+      width: 100%;
+      min-height: 44px;
+      padding: var(--space-sm) var(--space-xl) var(--space-sm) var(--space-md);
+      border: 1px solid var(--outline);
+      border-radius: var(--rounded);
+      background: var(--background);
+      color: var(--on-surface);
+    }
+    .verdict-box {
+      margin-top: var(--space-md);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md) var(--space-lg);
+      border: var(--card-border);
+      border-left: var(--status-bar-width) solid var(--primary);
+      background: var(--surface-container-low);
+    }
+    .verdict-box[data-status="ok"] {
+      border-left-color: var(--tertiary);
+      background: var(--positive-container);
+    }
+    .verdict-box[data-status="warn"] {
+      border-left-color: var(--warning);
+      background: var(--warning-container);
+    }
+    .verdict-box[data-status="alert"] {
+      border-left-color: var(--error);
+      background: var(--error-container);
+    }
+    .verdict-title {
+      font-family: var(--font-headline);
+      font-weight: 800;
+      font-size: 1.125rem;
+      margin: var(--space-xs) 0;
+    }
+
+    /* Scenario Case Explorer */
+    .case-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      margin-bottom: var(--space-md);
+    }
+    .compare-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: var(--space-md);
+      margin-top: var(--space-md);
+    }
+    .compare-card {
+      border: var(--card-border);
+      border-radius: var(--rounded);
+      padding: var(--space-md);
+      background: var(--background);
+      border-top: var(--status-bar-width) solid var(--tertiary);
+    }
+    .compare-card.is-bullying {
+      border-top-color: var(--error);
+    }
+    .compare-card h4 {
+      font-size: 1rem;
+      font-weight: 700;
+      margin: var(--space-xs) 0;
+    }
+    .compare-card p {
+      font-size: 0.9375rem;
+      color: var(--on-surface-variant);
+      margin-bottom: var(--space-sm);
+    }
+    .compare-verdict {
+      font-size: 0.875rem;
+      font-weight: 700;
+      padding-top: var(--space-xs);
+      border-top: var(--card-border);
+    }
+
+    /* Section 3: Interactive 5-Step Handling Flowchart */
+    .flow-diagram-card {
+      background: var(--background);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      margin-top: var(--space-lg);
+      box-shadow: var(--card-lift);
+    }
+    .flow-steps-bar {
+      display: grid;
+      grid-template-columns: repeat(5, minmax(0, 1fr));
+      gap: var(--space-sm);
+      margin-bottom: var(--space-lg);
+    }
+    .flow-node-btn {
+      text-align: left;
+      padding: var(--space-md);
+      border: var(--card-border);
+      border-top: var(--status-bar-width) solid var(--outline-variant);
+      border-radius: var(--rounded);
+      background: var(--surface-container-low);
+      color: var(--on-surface);
+      cursor: pointer;
+      min-height: 92px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      transition: background-color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out), box-shadow var(--dur-micro) var(--ease-out);
+    }
+    .flow-node-btn:hover {
+      background: var(--surface-container);
+      border-top-color: var(--primary);
+    }
+    .flow-node-btn.is-active {
+      background: var(--background);
+      border-color: var(--primary);
+      border-top-color: var(--primary);
+      box-shadow: var(--card-lift);
+    }
+    .flow-node-num {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 800;
+      color: var(--primary);
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+    }
+    .flow-node-title {
+      font-family: var(--font-headline);
+      font-weight: 700;
+      font-size: 0.95rem;
+      line-height: 1.25;
+      margin: var(--space-xs) 0;
+    }
+    .flow-node-sla {
+      font-family: var(--font-label);
+      font-size: 0.75rem;
+      color: var(--on-surface-variant);
+      font-weight: 600;
+    }
+    .flow-svg-box {
+      background: var(--surface-container-low);
+      border-radius: var(--rounded);
+      padding: var(--space-sm);
+      margin-bottom: var(--space-lg);
+      overflow-x: auto;
+    }
+    .flow-detail-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.3fr) minmax(0, 0.9fr);
+      gap: var(--space-lg);
+      padding-top: var(--space-md);
+      border-top: var(--card-border);
+    }
+    .flow-list {
+      margin: var(--space-sm) 0 0;
+      padding-left: 1.25rem;
+    }
+    .flow-list li {
+      margin-bottom: var(--space-xs);
+      color: var(--on-surface-variant);
+    }
+    .flow-list li strong {
+      color: var(--on-surface);
+    }
+    .flow-meta-box {
+      background: var(--surface-container-low);
+      border-radius: var(--rounded);
+      padding: var(--space-md);
+      border-left: var(--status-bar-width) solid var(--primary);
+    }
+    .flow-meta-item + .flow-meta-item {
+      margin-top: var(--space-md);
+      padding-top: var(--space-sm);
+      border-top: var(--card-border);
+    }
+    .flow-meta-label {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--on-surface-variant);
+      margin-bottom: 2px;
+    }
+
+    /* Section 4: B5 Guidance Cards */
+    .filter-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      margin: var(--space-lg) 0;
+    }
+    .b5-cards-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(320px, 100%), 1fr));
+      gap: var(--space-lg);
+    }
+    .b5-card {
+      container-type: inline-size;
+      background: var(--background);
+      border: var(--card-border);
+      border-left: var(--status-bar-width) solid var(--primary);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      box-shadow: var(--card-lift);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-md);
+    }
+    .b5-card[data-accent="ok"] { border-left-color: var(--tertiary); }
+    .b5-card[data-accent="warn"] { border-left-color: var(--warning); }
+    .b5-card.is-hidden { display: none; }
+    .b5-card-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--space-sm);
+      padding-bottom: var(--space-sm);
+      border-bottom: var(--card-border);
+    }
+    .b5-page-tag {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 700;
+      color: var(--on-surface-variant);
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+    }
+    .b5-card h3 {
+      font-size: 1.25rem;
+      font-weight: 800;
+      line-height: 1.2;
+    }
+    .b5-points {
+      margin: 0;
+      padding-left: 1.2rem;
+      display: grid;
+      gap: var(--space-sm);
+    }
+    .b5-points li {
+      font-size: 0.96875rem;
+      color: var(--on-surface-variant);
+      line-height: 1.52;
+    }
+    .b5-points li strong {
+      color: var(--on-surface);
+    }
+    .b5-callout {
+      margin-top: auto;
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+      border-radius: var(--rounded);
+      padding: var(--space-sm) var(--space-md);
+      font-size: 0.9375rem;
+      line-height: 1.48;
+    }
+    .b5-callout strong {
+      display: block;
+      margin-bottom: 2px;
+    }
+    .b5-details {
+      border-top: var(--card-border);
+      padding-top: var(--space-sm);
+    }
+    .b5-details summary {
+      cursor: pointer;
+      font-family: var(--font-label);
+      font-weight: 700;
+      font-size: 0.9375rem;
+      color: var(--primary);
+      min-height: 44px;
+      display: flex;
+      align-items: center;
+    }
+    .b5-signs-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: var(--space-xs);
+      margin-top: var(--space-sm);
+      padding-left: 1.2rem;
+      font-size: 0.92rem;
+      color: var(--on-surface-variant);
+    }
+    @container (min-width: 440px) {
+      .b5-signs-grid {
+        grid-template-columns: 1fr 1fr;
+        gap: var(--space-xs) var(--space-md);
+      }
+    }
+
+    /* Section 5: Evidence Chart */
+    .chart-panel {
+      background: var(--background);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      box-shadow: var(--card-lift);
+      margin-top: var(--space-lg);
+    }
+    .chart-title {
+      font-family: var(--font-headline);
+      font-weight: 700;
+      font-size: 1.15rem;
+      margin-bottom: var(--space-xs);
+    }
+    .chart-sub {
+      font-size: 0.9375rem;
+      color: var(--on-surface-variant);
+      margin-bottom: var(--space-md);
+    }
+    .chart-svg-box {
+      width: 100%;
+      min-height: 310px;
+    }
+    .chart-svg {
+      width: 100%;
+      height: auto;
+      display: block;
+    }
+
+    /* Section 6: Persistent Readiness Checklist & Forms Table */
+    .checklist-card {
+      background: var(--background);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      box-shadow: var(--card-lift);
+      margin-top: var(--space-lg);
+    }
+    .readiness-meter {
+      background: var(--surface-container-low);
+      border-radius: var(--rounded);
+      padding: var(--space-md);
+      margin-bottom: var(--space-md);
+    }
+    .readiness-head {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--space-sm);
+      margin-bottom: var(--space-sm);
+    }
+    .readiness-bar-track {
+      height: 12px;
+      background: var(--outline-variant);
+      border-radius: var(--rounded-full);
+      overflow: hidden;
+      position: relative;
+    }
+    .readiness-bar-fill {
+      height: 100%;
+      width: 0%;
+      background: var(--primary);
+      border-radius: var(--rounded-full);
+      transition: width var(--dur-short) var(--ease-out), background-color var(--dur-short) var(--ease-out);
+    }
+    .readiness-bar-fill.is-target {
+      background: var(--tertiary);
+    }
+    .checklist-items {
+      display: grid;
+      gap: var(--space-sm);
+    }
+    .check-item {
+      display: flex;
+      align-items: flex-start;
+      gap: var(--space-md);
+      padding: var(--space-sm) var(--space-md);
+      border: var(--card-border);
+      border-radius: var(--rounded);
+      background: var(--background);
+      cursor: pointer;
+      transition: background-color var(--dur-micro) var(--ease-out);
+    }
+    .check-item:hover {
+      background: var(--surface-container-low);
+    }
+    .check-item.is-done {
+      background: var(--positive-container);
+      border-color: var(--tertiary);
+    }
+    .check-item input[type="checkbox"] {
+      width: 22px;
+      height: 22px;
+      accent-color: var(--tertiary);
+      flex-shrink: 0;
+      margin-top: 2px;
+      cursor: pointer;
+    }
+    .check-item-title {
+      font-weight: 700;
+      color: var(--on-surface);
+      display: block;
+    }
+    .check-item-meta {
+      font-size: 0.9rem;
+      color: var(--on-surface-variant);
+      display: block;
+    }
+    .checklist-actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-md);
+      margin-top: var(--space-md);
+      padding-top: var(--space-md);
+      border-top: var(--card-border);
+    }
+
+    /* Tables */
+    .table-wrap {
+      overflow-x: auto;
+      margin-top: var(--space-lg);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      background: var(--background);
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      text-align: left;
+    }
+    thead th {
+      background: var(--surface-container-low);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--on-surface-variant);
+      padding: var(--space-sm) var(--space-md);
+      border-bottom: var(--card-border);
+    }
+    tbody td {
+      padding: var(--space-sm) var(--space-md);
+      border-bottom: var(--card-border);
+      font-size: 0.95rem;
+      vertical-align: top;
+    }
+    tbody tr:last-child td {
+      border-bottom: 0;
+    }
+
+    /* Footer */
+    .doc-footer {
+      background: var(--surface-container-low);
+      border-top: var(--card-border);
+      padding: var(--space-xl) 0 var(--space-2xl);
+      color: var(--on-surface-variant);
+      font-size: 0.9375rem;
+    }
+    .source-list {
+      margin: var(--space-sm) 0 0;
+      padding-left: 1.2rem;
+      display: grid;
+      gap: var(--space-xs);
+    }
+
+    /* Mobile adaptations */
+    @media (max-width: 640px) {
+      .b5-container {
+        padding: 0 var(--space-md);
+      }
+      .split-grid,
+      .compare-grid,
+      .flow-detail-grid {
+        grid-template-columns: 1fr;
+      }
+      .flow-steps-bar {
+        grid-template-columns: 1fr;
+      }
+      .flow-node-btn {
+        min-height: 64px;
+      }
+      .section-block,
+      .b5-sheet-band {
+        padding: var(--space-xl) 0;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="page-shell">
+    <!-- HEADER (non-sticky B5 Title & Key Baseline Figures) -->
+    <header class="doc-header">
+      <div class="b5-container">
+        <div class="b5-meta-row">
+          <span class="chip" data-status="info">Panduan &amp; Toolkit B5</span>
+          <span class="meta-note">Sekolah Umum · Madrasah · Pondok Pesantren</span>
+        </div>
+        <h1 class="title">Mencegah dan Menangani Bullying Secara Sistemik</h1>
+        <p class="lede">
+          Perundungan bukan sekadar kenakalan remaja biasa, melainkan ketimpangan kuasa berulang yang merampas rasa aman belajar. Panduan visual ini menyatukan keteladanan keluarga dan masjid/pesantren dengan protokol investigasi 2–10 hari yang terukur.
+        </p>
+
+        <nav class="toc-strip" aria-label="Navigasi bagian panduan">
+          <a class="toc-pill" href="#scrolly-section"><span class="toc-num">01</span> Anatomi &amp; Siklus</a>
+          <a class="toc-pill" href="#simulator-kasus"><span class="toc-num">02</span> Uji Kriteria &amp; Kasus</a>
+          <a class="toc-pill" href="#alur-penanganan"><span class="toc-num">03</span> Diagram Alur 5 Langkah</a>
+          <a class="toc-pill" href="#kartu-panduan"><span class="toc-num">04</span> Kartu Panduan Peran (B5)</a>
+          <a class="toc-pill" href="#data-empiris"><span class="toc-num">05</span> Bukti Data</a>
+          <a class="toc-pill" href="#checklist-satgas"><span class="toc-num">06</span> Checklist &amp; Instrumen</a>
+        </nav>
+
+        <div class="metrics-grid" aria-label="Ringkasan angka kunci">
+          <article class="status-card" data-status="alert">
+            <div class="metric-label">Prevalensi Sekolah</div>
+            <div class="metric-value">1 dari 3–4</div>
+            <p class="metric-caption is-alert">Siswa melaporkan pernah dirundung di sekolah; 25%+ mengalami perundungan siber berulang.</p>
+          </article>
+          <article class="status-card" data-status="alert">
+            <div class="metric-label">Kerentanan Identitas</div>
+            <div class="metric-value">50%–80%</div>
+            <p class="metric-caption is-alert">Pelajar Muslim dalam survei regional mengalami ejekan verbal; separuhnya di depan staf sekolah.</p>
+          </article>
+          <article class="status-card" data-status="info">
+            <div class="metric-label">Peran Penentu</div>
+            <div class="metric-value">56% Saksi</div>
+            <p class="metric-caption">Mayoritas siswa bukan pelaku atau korban; keberanian saksi memutus pembiaran.</p>
+          </article>
+          <article class="status-card" data-status="ok">
+            <div class="metric-label">Dampak Pencegahan</div>
+            <div class="metric-value">Turun ≥50%</div>
+            <p class="metric-caption is-ok">Penurunan laporan perundungan saat sistem pencegahan terpadu dijalankan konsisten.</p>
+          </article>
+        </div>
+      </div>
+    </header>
+
+    <main>
+      <!-- SECTION 01: SCROLLYTELLING -->
+      <section id="scrolly-section" class="b5-container section-block">
+        <div class="scrolly-intro b5-reading-measure">
+          <span class="kicker">Bagian 01 · Penjelasan Visual Berurutan</span>
+          <h2 class="section-heading">Bagaimana Bullying Terbentuk—dan Bagaimana Sistem Menghentikannya</h2>
+          <p>
+            Gulir perlahan mengikuti enam tahap di samping untuk melihat evolusi peta visual: mulai dari akar ketimpangan kuasa dan titik buta pengawasan asrama/sekolah, hingga mekanisme pelaporan rahasia dan tenggat investigasi.
+          </p>
+        </div>
+
+        <div class="scrolly">
+          <figure class="scrolly-graphic" aria-label="Papan visual evolusi anatomi dan penanganan perundungan">
+            <div class="scrolly-board">
+              <div class="board-head">
+                <span class="board-title" id="scrollyBoardTitle">Fase 1 / 6 · Realitas &amp; Risiko Tersembunyi</span>
+                <span class="chip" id="scrollyBoardChip" data-status="alert">Peringatan Dini</span>
+              </div>
+              <div class="board-progress" aria-hidden="true">
+                <div class="board-progress-fill" id="scrollyProgressFill"></div>
+              </div>
+              <div class="scrolly-svg-wrap">
+                <svg id="scrollySvg" class="scrolly-svg" viewBox="0 0 560 360" role="img" aria-label="Diagram interaktif 6 fase anatomi dan penanganan perundungan">
+                  <title>Diagram Evolusi Anatomi dan Sistem Penanganan Perundungan</title>
+                  <!-- Shared Reference Grid Backdrop -->
+                  <rect x="0" y="0" width="560" height="360" rx="8" fill="var(--background)" />
+
+                  <!-- LAYER 0: Prevalence & Risk Gap -->
+                  <g id="layer-0" class="scrolly-layer is-shown">
+                    <text x="20" y="28" font-family="var(--font-headline)" font-size="14" font-weight="800" fill="var(--on-surface)">Perbandingan Laporan Kejadian &amp; Dampak Harian</text>
+                    <text x="20" y="46" font-family="var(--font-body)" font-size="11.5" fill="var(--on-surface-variant)">Area hijau menandai zona sasaran aman yang dikejar oleh sistem pencegahan</text>
+
+                    <!-- Target safe band -->
+                    <rect x="20" y="64" width="110" height="248" fill="var(--range-band-fill)" rx="4" />
+                    <line x1="130" y1="64" x2="130" y2="312" stroke="var(--tertiary)" stroke-width="1.5" stroke-dasharray="4 4" />
+                    <text x="26" y="79" font-family="var(--font-label)" font-size="10" font-weight="700" fill="var(--secondary)">ZONA SASARAN AMAN</text>
+
+                    <!-- Horizontal bars -->
+                    <text x="20" y="108" font-family="var(--font-label)" font-size="11.5" font-weight="700" fill="var(--on-surface)">Siswa umum pernah dirundung (1 dari 3–4)</text>
+                    <rect x="20" y="116" width="480" height="14" rx="3" fill="var(--surface-container-low)" />
+                    <rect x="20" y="116" width="144" height="14" rx="3" fill="var(--data-1)" />
+                    <text x="172" y="127" font-family="var(--font-label)" font-size="11.5" font-weight="800" fill="var(--on-surface)">25%–33%</text>
+
+                    <text x="20" y="156" font-family="var(--font-label)" font-size="11.5" font-weight="700" fill="var(--on-surface)">Siswa menyaksikan langsung perundungan</text>
+                    <rect x="20" y="164" width="480" height="14" rx="3" fill="var(--surface-container-low)" />
+                    <rect x="20" y="164" width="268" height="14" rx="3" fill="var(--data-4)" />
+                    <text x="296" y="175" font-family="var(--font-label)" font-size="11.5" font-weight="800" fill="var(--on-surface)">56%</text>
+
+                    <text x="20" y="204" font-family="var(--font-label)" font-size="11.5" font-weight="700" fill="var(--on-surface)">Pelajar Muslim (survei regional) alami pelecehan</text>
+                    <rect x="20" y="212" width="480" height="14" rx="3" fill="var(--surface-container-low)" />
+                    <rect x="20" y="212" width="336" height="14" rx="3" fill="var(--error)" />
+                    <text x="364" y="223" font-family="var(--font-label)" font-size="11.5" font-weight="800" fill="var(--error)">50%–80%</text>
+
+                    <text x="20" y="252" font-family="var(--font-label)" font-size="11.5" font-weight="700" fill="var(--on-surface)">Insiden penembakan sekolah terkait perundungan</text>
+                    <rect x="20" y="260" width="480" height="14" rx="3" fill="var(--surface-container-low)" />
+                    <rect x="20" y="260" width="360" height="14" rx="3" fill="var(--data-3)" />
+                    <text x="388" y="271" font-family="var(--font-label)" font-size="11.5" font-weight="800" fill="var(--on-warning-container)">75%</text>
+
+                    <rect x="20" y="294" width="520" height="44" rx="6" fill="var(--error-container)" />
+                    <text x="32" y="314" font-family="var(--font-headline)" font-size="12" font-weight="800" fill="var(--error)">160.000 anak membolos setiap hari karena takut diintimidasi</text>
+                    <text x="32" y="330" font-family="var(--font-body)" font-size="11" fill="var(--on-surface)">15% ketidakhadiran sekolah &amp; 1 dari 10 kasus putus sekolah dipicu perundungan berulang.</text>
+                  </g>
+
+                  <!-- LAYER 1: 3 Components + 5 Power Capitals -->
+                  <g id="layer-1" class="scrolly-layer">
+                    <text x="20" y="28" font-family="var(--font-headline)" font-size="14" font-weight="800" fill="var(--on-surface)">Tiga Syarat Mutlak Definisi Bullying</text>
+                    <text x="20" y="46" font-family="var(--font-body)" font-size="11.5" fill="var(--on-surface-variant)">Ketiganya harus terpenuhi; konflik biasa tanpa ketimpangan kuasa ditangani terpisah</text>
+
+                    <!-- Venn circles -->
+                    <circle cx="155" cy="148" r="68" fill="var(--primary-container)" fill-opacity="0.7" stroke="var(--primary)" stroke-width="2" />
+                    <circle cx="235" cy="148" r="68" fill="var(--warning-container)" fill-opacity="0.7" stroke="var(--warning)" stroke-width="2" />
+                    <circle cx="195" cy="218" r="68" fill="var(--positive-container)" fill-opacity="0.7" stroke="var(--tertiary)" stroke-width="2" />
+
+                    <text x="112" y="122" text-anchor="middle" font-family="var(--font-headline)" font-size="11.5" font-weight="800" fill="var(--on-primary-container)">Ketimpangan</text>
+                    <text x="112" y="136" text-anchor="middle" font-family="var(--font-headline)" font-size="11.5" font-weight="800" fill="var(--on-primary-container)">Kuasa</text>
+
+                    <text x="278" y="122" text-anchor="middle" font-family="var(--font-headline)" font-size="11.5" font-weight="800" fill="var(--on-warning-container)">Berulang</text>
+                    <text x="278" y="136" text-anchor="middle" font-family="var(--font-headline)" font-size="11.5" font-weight="800" fill="var(--on-warning-container)">Lintas Waktu</text>
+
+                    <text x="195" y="256" text-anchor="middle" font-family="var(--font-headline)" font-size="11.5" font-weight="800" fill="var(--secondary)">Niat Sengaja</text>
+                    <text x="195" y="270" text-anchor="middle" font-family="var(--font-headline)" font-size="11.5" font-weight="800" fill="var(--secondary)">Menyakiti</text>
+
+                    <!-- Intersection badge -->
+                    <circle cx="195" cy="172" r="27" fill="var(--error)" />
+                    <text x="195" y="170" text-anchor="middle" font-family="var(--font-label)" font-size="9.5" font-weight="800" fill="var(--on-error)">SAH</text>
+                    <text x="195" y="182" text-anchor="middle" font-family="var(--font-label)" font-size="9.5" font-weight="800" fill="var(--on-error)">BULLYING</text>
+
+                    <!-- 5 Capitals Column -->
+                    <rect x="330" y="68" width="210" height="270" rx="8" fill="var(--surface-container-low)" stroke="var(--outline-variant)" />
+                    <text x="344" y="90" font-family="var(--font-label)" font-size="11" font-weight="800" fill="var(--primary)">5 MODAL KETIMPANGAN KUASA</text>
+
+                    <rect x="344" y="104" width="182" height="36" rx="5" fill="var(--background)" stroke="var(--outline-variant)" />
+                    <text x="354" y="120" font-family="var(--font-headline)" font-size="11" font-weight="700" fill="var(--on-surface)">1. Modal Fisik</text>
+                    <text x="354" y="133" font-family="var(--font-body)" font-size="10" fill="var(--on-surface-variant)">Ukuran tubuh &amp; kekuatan fisik</text>
+
+                    <rect x="344" y="148" width="182" height="36" rx="5" fill="var(--background)" stroke="var(--outline-variant)" />
+                    <text x="354" y="164" font-family="var(--font-headline)" font-size="11" font-weight="700" fill="var(--on-surface)">2. Modal Simbolik</text>
+                    <text x="354" y="177" font-family="var(--font-body)" font-size="10" fill="var(--on-surface-variant)">Barang bergengsi &amp; atribut status</text>
+
+                    <rect x="344" y="192" width="182" height="36" rx="5" fill="var(--background)" stroke="var(--outline-variant)" />
+                    <text x="354" y="208" font-family="var(--font-headline)" font-size="11" font-weight="700" fill="var(--on-surface)">3. Modal Ekonomi</text>
+                    <text x="354" y="221" font-family="var(--font-body)" font-size="10" fill="var(--on-surface-variant)">Perbedaan kondisi finansial keluarga</text>
+
+                    <rect x="344" y="236" width="182" height="36" rx="5" fill="var(--background)" stroke="var(--outline-variant)" />
+                    <text x="354" y="252" font-family="var(--font-headline)" font-size="11" font-weight="700" fill="var(--on-surface)">4. Modal Informasi</text>
+                    <text x="354" y="265" font-family="var(--font-body)" font-size="10" fill="var(--on-surface-variant)">Penguasaan gosip &amp; rahasia pribadi</text>
+
+                    <rect x="344" y="280" width="182" height="42" rx="5" fill="var(--background)" stroke="var(--outline-variant)" />
+                    <text x="354" y="296" font-family="var(--font-headline)" font-size="11" font-weight="700" fill="var(--on-surface)">5. Modal Budaya</text>
+                    <text x="354" y="309" font-family="var(--font-body)" font-size="10" fill="var(--on-surface-variant)">Norma dominan yang menyisihkan</text>
+                    <text x="354" y="319" font-family="var(--font-body)" font-size="10" fill="var(--on-surface-variant)">minoritas atau santri baru</text>
+                  </g>
+
+                  <!-- LAYER 2: 5 Forms & High-Risk Blind Spots -->
+                  <g id="layer-2" class="scrolly-layer">
+                    <text x="20" y="28" font-family="var(--font-headline)" font-size="14" font-weight="800" fill="var(--on-surface)">5 Wajah Perundungan &amp; Titik Buta Lokasi</text>
+                    <text x="20" y="46" font-family="var(--font-body)" font-size="11.5" fill="var(--on-surface-variant)">Insiden kerap berpindah ke area minim pengawasan orang dewasa atau ruang digital</text>
+
+                    <!-- Left 5 types -->
+                    <rect x="20" y="68" width="245" height="44" rx="6" fill="var(--primary-container)" stroke="var(--primary)" />
+                    <text x="32" y="87" font-family="var(--font-headline)" font-size="12" font-weight="800" fill="var(--on-primary-container)">1. Verbal (Paling Umum)</text>
+                    <text x="32" y="102" font-family="var(--font-body)" font-size="10.5" fill="var(--on-surface)">Julukan buruk, ejekan prasangka, ancaman</text>
+
+                    <rect x="20" y="122" width="245" height="44" rx="6" fill="var(--surface-container-low)" stroke="var(--outline-variant)" />
+                    <text x="32" y="141" font-family="var(--font-headline)" font-size="12" font-weight="700" fill="var(--on-surface)">2. Relasional / Sosial</text>
+                    <text x="32" y="156" font-family="var(--font-body)" font-size="10.5" fill="var(--on-surface-variant)">Pengucilan, rumor, boikot pertemanan</text>
+
+                    <rect x="20" y="176" width="245" height="44" rx="6" fill="var(--surface-container-low)" stroke="var(--outline-variant)" />
+                    <text x="32" y="195" font-family="var(--font-headline)" font-size="12" font-weight="700" fill="var(--on-surface)">3. Fisik</text>
+                    <text x="32" y="210" font-family="var(--font-body)" font-size="10.5" fill="var(--on-surface-variant)">Memukul, mendorong, menarik jilbab, menjegal</text>
+
+                    <rect x="20" y="230" width="245" height="44" rx="6" fill="var(--surface-container-low)" stroke="var(--outline-variant)" />
+                    <text x="32" y="249" font-family="var(--font-headline)" font-size="12" font-weight="700" fill="var(--on-surface)">4. Perundungan Siber</text>
+                    <text x="32" y="264" font-family="var(--font-body)" font-size="10.5" fill="var(--on-surface-variant)">Pesan kasar, foto memalukan, grup chat</text>
+
+                    <rect x="20" y="284" width="245" height="44" rx="6" fill="var(--surface-container-low)" stroke="var(--outline-variant)" />
+                    <text x="32" y="303" font-family="var(--font-headline)" font-size="12" font-weight="700" fill="var(--on-surface)">5. Perusakan / Pencurian Barang</text>
+                    <text x="32" y="318" font-family="var(--font-body)" font-size="10.5" fill="var(--on-surface-variant)">Merusak kitab, buku, sepatu, atau bekal</text>
+
+                    <!-- Connector arrows -->
+                    <path d="M270 90 L300 90 M270 144 L300 144 M270 198 L300 198 M270 252 L300 252 M270 306 L300 306" stroke="var(--primary)" stroke-width="1.5" stroke-dasharray="3 3" />
+
+                    <!-- Right Zone Map -->
+                    <rect x="305" y="68" width="235" height="260" rx="8" fill="var(--warning-container)" stroke="var(--warning)" />
+                    <text x="320" y="92" font-family="var(--font-label)" font-size="11" font-weight="800" fill="var(--on-warning-container)">ZONA RAWAN TANPA PENGAWASAN</text>
+
+                    <rect x="320" y="106" width="205" height="44" rx="5" fill="var(--background)" />
+                    <text x="332" y="125" font-family="var(--font-headline)" font-size="11.5" font-weight="700" fill="var(--on-surface)">Lorong, Tangga &amp; Kamar Mandi</text>
+                    <text x="332" y="140" font-family="var(--font-body)" font-size="10" fill="var(--on-surface-variant)">Jam istirahat &amp; antrean antar-sesi</text>
+
+                    <rect x="320" y="160" width="205" height="44" rx="5" fill="var(--background)" />
+                    <text x="332" y="179" font-family="var(--font-headline)" font-size="11.5" font-weight="700" fill="var(--on-surface)">Kamar Asrama, Kantin &amp; Masjid</text>
+                    <text x="332" y="194" font-family="var(--font-body)" font-size="10" fill="var(--on-surface-variant)">Area luar masjid &amp; malam di pondok</text>
+
+                    <rect x="320" y="214" width="205" height="44" rx="5" fill="var(--background)" />
+                    <text x="332" y="233" font-family="var(--font-headline)" font-size="11.5" font-weight="700" fill="var(--on-surface)">Bus Sekolah &amp; Gerbang Pulang</text>
+                    <text x="332" y="248" font-family="var(--font-body)" font-size="10" fill="var(--on-surface-variant)">Perlu sistem buddy (berpasangan)</text>
+
+                    <rect x="320" y="268" width="205" height="44" rx="5" fill="var(--background)" />
+                    <text x="332" y="287" font-family="var(--font-headline)" font-size="11.5" font-weight="700" fill="var(--on-surface)">Media Sosial &amp; Aplikasi Pesan</text>
+                    <text x="332" y="302" font-family="var(--font-body)" font-size="10" fill="var(--on-surface-variant)">Berlangsung lintas waktu hingga rumah</text>
+                  </g>
+
+                  <!-- LAYER 3: 5-Step Pipeline (Steps 1-2 Active) -->
+                  <g id="layer-3" class="scrolly-layer">
+                    <text x="20" y="28" font-family="var(--font-headline)" font-size="14" font-weight="800" fill="var(--on-surface)">Arsitektur Sistem 5 Langkah: Fondasi &amp; Satgas</text>
+                    <text x="20" y="46" font-family="var(--font-body)" font-size="11.5" fill="var(--on-surface-variant)">Langkah 1 dan 2 membangun kesepakatan bersama sebelum insiden terjadi</text>
+
+                    <!-- 5 Step Track -->
+                    <rect x="20" y="72" width="96" height="66" rx="6" fill="var(--primary)" />
+                    <text x="30" y="92" font-family="var(--font-label)" font-size="10" font-weight="700" fill="var(--on-primary)">LANGKAH 1</text>
+                    <text x="30" y="110" font-family="var(--font-headline)" font-size="11.5" font-weight="800" fill="var(--on-primary)">Definisi</text>
+                    <text x="30" y="124" font-family="var(--font-headline)" font-size="11.5" font-weight="800" fill="var(--on-primary)">Bersama</text>
+
+                    <rect x="126" y="72" width="96" height="66" rx="6" fill="var(--primary)" />
+                    <text x="136" y="92" font-family="var(--font-label)" font-size="10" font-weight="700" fill="var(--on-primary)">LANGKAH 2</text>
+                    <text x="136" y="110" font-family="var(--font-headline)" font-size="11.5" font-weight="800" fill="var(--on-primary)">Satgas &amp;</text>
+                    <text x="136" y="124" font-family="var(--font-headline)" font-size="11.5" font-weight="800" fill="var(--on-primary)">Rencana Aksi</text>
+
+                    <rect x="232" y="72" width="96" height="66" rx="6" fill="var(--surface-container-low)" stroke="var(--outline-variant)" />
+                    <text x="242" y="92" font-family="var(--font-label)" font-size="10" font-weight="700" fill="var(--on-surface-variant)">LANGKAH 3</text>
+                    <text x="242" y="110" font-family="var(--font-headline)" font-size="11.5" font-weight="700" fill="var(--on-surface-variant)">Prosedur</text>
+                    <text x="242" y="124" font-family="var(--font-headline)" font-size="11.5" font-weight="700" fill="var(--on-surface-variant)">Pelaporan</text>
+
+                    <rect x="338" y="72" width="96" height="66" rx="6" fill="var(--surface-container-low)" stroke="var(--outline-variant)" />
+                    <text x="348" y="92" font-family="var(--font-label)" font-size="10" font-weight="700" fill="var(--on-surface-variant)">LANGKAH 4</text>
+                    <text x="348" y="110" font-family="var(--font-headline)" font-size="11.5" font-weight="700" fill="var(--on-surface-variant)">Investigasi</text>
+                    <text x="348" y="124" font-family="var(--font-headline)" font-size="11.5" font-weight="700" fill="var(--on-surface-variant)">2–10 Hari</text>
+
+                    <rect x="444" y="72" width="96" height="66" rx="6" fill="var(--surface-container-low)" stroke="var(--outline-variant)" />
+                    <text x="454" y="92" font-family="var(--font-label)" font-size="10" font-weight="700" fill="var(--on-surface-variant)">LANGKAH 5</text>
+                    <text x="454" y="110" font-family="var(--font-headline)" font-size="11.5" font-weight="700" fill="var(--on-surface-variant)">Keputusan &amp;</text>
+                    <text x="454" y="124" font-family="var(--font-headline)" font-size="11.5" font-weight="700" fill="var(--on-surface-variant)">Pemulihan</text>
+
+                    <!-- Detail box -->
+                    <rect x="20" y="158" width="520" height="176" rx="8" fill="var(--surface-container-low)" stroke="var(--primary)" stroke-width="1.5" />
+                    <text x="36" y="182" font-family="var(--font-label)" font-size="11" font-weight="800" fill="var(--primary)">KOMPOSISI SATGAS &amp; KERANGKA SEL (BULAN PERTAMA AJARAN)</text>
+
+                    <rect x="36" y="196" width="236" height="54" rx="5" fill="var(--background)" stroke="var(--outline-variant)" />
+                    <text x="48" y="216" font-family="var(--font-headline)" font-size="11.5" font-weight="700" fill="var(--on-surface)">Tim Kolaboratif + Pimpinan</text>
+                    <text x="48" y="232" font-family="var(--font-body)" font-size="10.5" fill="var(--on-surface-variant)">Kepala Sekolah/Pengasuh, Guru/Ustadz,</text>
+                    <text x="48" y="244" font-family="var(--font-body)" font-size="10.5" fill="var(--on-surface-variant)">BK, &amp; Musyrif rapat rutin 2 mingguan</text>
+
+                    <rect x="288" y="196" width="236" height="54" rx="5" fill="var(--background)" stroke="var(--outline-variant)" />
+                    <text x="300" y="216" font-family="var(--font-headline)" font-size="11.5" font-weight="700" fill="var(--on-surface)">Survei Iklim &amp; Pemetaan</text>
+                    <text x="300" y="232" font-family="var(--font-body)" font-size="10.5" fill="var(--on-surface-variant)">Kaji data absensi, laporan staf/wali,</text>
+                    <text x="300" y="244" font-family="var(--font-body)" font-size="10.5" fill="var(--on-surface-variant)">dan zona rawan sebelum aksi</text>
+
+                    <rect x="36" y="262" width="488" height="56" rx="5" fill="var(--primary-container)" />
+                    <text x="48" y="282" font-family="var(--font-headline)" font-size="11.5" font-weight="800" fill="var(--on-primary-container)">Pembelajaran Sosial Emosional (SEL) Berjenjang</text>
+                    <text x="48" y="299" font-family="var(--font-body)" font-size="10.5" fill="var(--on-surface)">Kesadaran diri · Kesadaran sosial · Pengelolaan emosi · Relasi sehat · Keputusan bertanggung jawab</text>
+                  </g>
+
+                  <!-- LAYER 4: Reporting & 2-10 Day Investigation SLA -->
+                  <g id="layer-4" class="scrolly-layer">
+                    <text x="20" y="28" font-family="var(--font-headline)" font-size="14" font-weight="800" fill="var(--on-surface)">Protokol Pelaporan Rahasia &amp; SLA 2–10 Hari</text>
+                    <text x="20" y="46" font-family="var(--font-body)" font-size="11.5" fill="var(--on-surface-variant)">Langkah 3 dan 4 memastikan tidak ada laporan yang menguap tanpa investigasi</text>
+
+                    <!-- 5 Step Track -->
+                    <rect x="20" y="72" width="96" height="56" rx="6" fill="var(--positive-container)" stroke="var(--tertiary)" />
+                    <text x="30" y="92" font-family="var(--font-label)" font-size="10" font-weight="700" fill="var(--secondary)">1. DEFINISI</text>
+                    <text x="30" y="110" font-family="var(--font-body)" font-size="10.5" fill="var(--secondary)">Tuntas</text>
+
+                    <rect x="126" y="72" width="96" height="56" rx="6" fill="var(--positive-container)" stroke="var(--tertiary)" />
+                    <text x="136" y="92" font-family="var(--font-label)" font-size="10" font-weight="700" fill="var(--secondary)">2. SATGAS</text>
+                    <text x="136" y="110" font-family="var(--font-body)" font-size="10.5" fill="var(--secondary)">Aktif</text>
+
+                    <rect x="232" y="72" width="96" height="56" rx="6" fill="var(--primary)" />
+                    <text x="242" y="92" font-family="var(--font-label)" font-size="10" font-weight="700" fill="var(--on-primary)">LANGKAH 3</text>
+                    <text x="242" y="110" font-family="var(--font-headline)" font-size="11.5" font-weight="800" fill="var(--on-primary)">Pelaporan</text>
+
+                    <rect x="338" y="72" width="96" height="56" rx="6" fill="var(--primary)" />
+                    <text x="348" y="92" font-family="var(--font-label)" font-size="10" font-weight="700" fill="var(--on-primary)">LANGKAH 4</text>
+                    <text x="348" y="110" font-family="var(--font-headline)" font-size="11.5" font-weight="800" fill="var(--on-primary)">Investigasi</text>
+
+                    <rect x="444" y="72" width="96" height="56" rx="6" fill="var(--surface-container-low)" stroke="var(--outline-variant)" />
+                    <text x="454" y="92" font-family="var(--font-label)" font-size="10" font-weight="700" fill="var(--on-surface-variant)">LANGKAH 5</text>
+                    <text x="454" y="110" font-family="var(--font-headline)" font-size="11" font-weight="700" fill="var(--on-surface-variant)">Keputusan</text>
+
+                    <!-- Timeline SLA track -->
+                    <rect x="20" y="148" width="520" height="186" rx="8" fill="var(--surface-container-low)" stroke="var(--primary)" stroke-width="1.5" />
+                    <line x1="60" y1="190" x2="500" y2="190" stroke="var(--primary)" stroke-width="3" />
+
+                    <circle cx="70" cy="190" r="10" fill="var(--primary)" />
+                    <text x="70" y="170" text-anchor="middle" font-family="var(--font-label)" font-size="10.5" font-weight="800" fill="var(--primary)">HARI KE-0</text>
+                    <text x="36" y="218" font-family="var(--font-headline)" font-size="11" font-weight="700" fill="var(--on-surface)">Laporan Masuk</text>
+                    <text x="36" y="232" font-family="var(--font-body)" font-size="10" fill="var(--on-surface-variant)">Lisan, Tertulis,</text>
+                    <text x="36" y="244" font-family="var(--font-body)" font-size="10" fill="var(--on-surface-variant)">Anonim, atau QR</text>
+
+                    <circle cx="255" cy="190" r="10" fill="var(--warning)" />
+                    <text x="255" y="170" text-anchor="middle" font-family="var(--font-label)" font-size="10.5" font-weight="800" fill="var(--on-warning-container)">MAKS. 2 HARI SEKOLAH</text>
+                    <text x="195" y="218" font-family="var(--font-headline)" font-size="11" font-weight="700" fill="var(--on-surface)">Mulai Investigasi</text>
+                    <text x="195" y="232" font-family="var(--font-body)" font-size="10" fill="var(--on-surface-variant)">Cek catatan UKS, absensi,</text>
+                    <text x="195" y="244" font-family="var(--font-body)" font-size="10" fill="var(--on-surface-variant)">&amp; wawancara terpisah</text>
+
+                    <circle cx="465" cy="190" r="10" fill="var(--tertiary)" />
+                    <text x="465" y="170" text-anchor="middle" font-family="var(--font-label)" font-size="10.5" font-weight="800" fill="var(--secondary)">MAKS. 10 HARI SEKOLAH</text>
+                    <text x="405" y="218" font-family="var(--font-headline)" font-size="11" font-weight="700" fill="var(--on-surface)">Investigasi Tuntas</text>
+                    <text x="405" y="232" font-family="var(--font-body)" font-size="10" fill="var(--on-surface-variant)">Semua saksi &amp; wali</text>
+                    <text x="405" y="244" font-family="var(--font-body)" font-size="10" fill="var(--on-surface-variant)">selesai diperiksa</text>
+
+                    <rect x="36" y="264" width="488" height="54" rx="5" fill="var(--background)" stroke="var(--outline-variant)" />
+                    <text x="48" y="284" font-family="var(--font-headline)" font-size="11.5" font-weight="800" fill="var(--on-surface)">Prinsip Mutlak: Kerahasiaan &amp; Wawancara Terpisah</text>
+                    <text x="48" y="301" font-family="var(--font-body)" font-size="10.5" fill="var(--on-surface-variant)">Korban, terlapor, saksi, dan guru/musyrif diwawancara terpisah di ruang tertutup.</text>
+                  </g>
+
+                  <!-- LAYER 5: Step 5 Decision, Recovery & >=50% Drop -->
+                  <g id="layer-5" class="scrolly-layer">
+                    <text x="20" y="28" font-family="var(--font-headline)" font-size="14" font-weight="800" fill="var(--on-surface)">Keputusan, Pemulihan &amp; Penurunan Terukur</text>
+                    <text x="20" y="46" font-family="var(--font-body)" font-size="11.5" fill="var(--on-surface-variant)">Langkah 5 menutup siklus dengan pemulihan korban, pembinaan pelaku, dan evaluasi</text>
+
+                    <!-- All 5 complete -->
+                    <rect x="20" y="72" width="96" height="50" rx="6" fill="var(--positive-container)" stroke="var(--tertiary)" />
+                    <text x="68" y="101" text-anchor="middle" font-family="var(--font-label)" font-size="10.5" font-weight="700" fill="var(--secondary)">1. Definisi</text>
+
+                    <rect x="126" y="72" width="96" height="50" rx="6" fill="var(--positive-container)" stroke="var(--tertiary)" />
+                    <text x="174" y="101" text-anchor="middle" font-family="var(--font-label)" font-size="10.5" font-weight="700" fill="var(--secondary)">2. Satgas</text>
+
+                    <rect x="232" y="72" width="96" height="50" rx="6" fill="var(--positive-container)" stroke="var(--tertiary)" />
+                    <text x="280" y="101" text-anchor="middle" font-family="var(--font-label)" font-size="10.5" font-weight="700" fill="var(--secondary)">3. Lapor</text>
+
+                    <rect x="338" y="72" width="96" height="50" rx="6" fill="var(--positive-container)" stroke="var(--tertiary)" />
+                    <text x="386" y="101" text-anchor="middle" font-family="var(--font-label)" font-size="10.5" font-weight="700" fill="var(--secondary)">4. 2–10 Hari</text>
+
+                    <rect x="444" y="72" width="96" height="50" rx="6" fill="var(--tertiary)" />
+                    <text x="492" y="95" text-anchor="middle" font-family="var(--font-label)" font-size="10" font-weight="800" fill="var(--on-primary)">LANGKAH 5</text>
+                    <text x="492" y="110" text-anchor="middle" font-family="var(--font-headline)" font-size="11" font-weight="800" fill="var(--on-primary)">Pemulihan</text>
+
+                    <!-- Dual track outcomes -->
+                    <rect x="20" y="142" width="250" height="92" rx="6" fill="var(--positive-container)" stroke="var(--tertiary)" />
+                    <text x="34" y="164" font-family="var(--font-headline)" font-size="12" font-weight="800" fill="var(--secondary)">Dukungan untuk Korban</text>
+                    <text x="34" y="182" font-family="var(--font-body)" font-size="10.5" fill="var(--on-surface)">Rencana keamanan harian, penguatan</text>
+                    <text x="34" y="196" font-family="var(--font-body)" font-size="10.5" fill="var(--on-surface)">kepercayaan diri, konseling, &amp; komunikasi</text>
+                    <text x="34" y="210" font-family="var(--font-body)" font-size="10.5" fill="var(--on-surface)">berkala bersama orang tua/wali.</text>
+
+                    <rect x="290" y="142" width="250" height="92" rx="6" fill="var(--primary-container)" stroke="var(--primary)" />
+                    <text x="304" y="164" font-family="var(--font-headline)" font-size="12" font-weight="800" fill="var(--on-primary-container)">Pembinaan untuk Pelaku</text>
+                    <text x="304" y="182" font-family="var(--font-body)" font-size="10.5" fill="var(--on-surface)">Konsekuensi tegas, latihan keterampilan</text>
+                    <text x="304" y="196" font-family="var(--font-body)" font-size="10.5" fill="var(--on-surface)">sosial &amp; komunikasi, serta asesmen</text>
+                    <text x="304" y="210" font-family="var(--font-body)" font-size="10.5" fill="var(--on-surface)">fungsi perilaku (FBA) bila diperlukan.</text>
+
+                    <!-- Reduction outcome banner -->
+                    <rect x="20" y="250" width="520" height="84" rx="8" fill="var(--background)" stroke="var(--tertiary)" stroke-width="1.5" />
+                    <text x="36" y="274" font-family="var(--font-label)" font-size="11" font-weight="800" fill="var(--secondary)">HASIL EVALUASI TERDOKUMENTASI (FORMULIR TINDAK LANJUT)</text>
+                    <rect x="36" y="286" width="320" height="14" rx="4" fill="var(--surface-container-low)" />
+                    <rect x="36" y="286" width="160" height="14" rx="4" fill="var(--tertiary)" />
+                    <text x="370" y="297" font-family="var(--font-headline)" font-size="13" font-weight="800" fill="var(--secondary)">Penurunan ≥ 50%</text>
+                    <text x="36" y="320" font-family="var(--font-body)" font-size="10.5" fill="var(--on-surface-variant)">Pencegahan sistematis menurunkan laporan dirundung dan merundung hingga separuh lebih.</text>
+                  </g>
+                </svg>
+              </div>
+              <p class="board-caption" id="scrollyBoardCaption">
+                <strong>Ringkasan visual:</strong> Kesenjangan prevalensi menunjukkan kelompok minoritas dan pelajar beridentitas terlihat menanggung risiko ejekan hingga 2–3 kali lipat.
+              </p>
+            </div>
+          </figure>
+
+          <div class="steps" id="steps"></div>
+        </div>
+      </section>
+
+      <!-- SECTION 02: INTERACTIVE DIAGNOSTIC SIMULATOR -->
+      <section id="simulator-kasus" class="b5-sheet-band">
+        <div class="b5-container">
+          <div class="b5-reading-measure">
+            <span class="kicker">Bagian 02 · Penguji Kriteria &amp; Studi Kasus</span>
+            <h2 class="section-heading">Membedakan Bullying dari Konflik Biasa</h2>
+            <p>
+              Salah satu tantangan terbesar guru dan pengasuh asrama adalah membedakan perselisihan teman sebaya yang terjadi sekali dari perilaku perundungan sejati. Gunakan penguji 3 kriteria di kiri, lalu bandingkan studi kasus nyata dari toolkit di kanan.
+            </p>
+          </div>
+
+          <div class="split-grid">
+            <!-- Left: 3 Criteria Checker -->
+            <div class="panel">
+              <span class="chip" data-status="info">Penguji 3 Kriteria</span>
+              <h3 class="subhead" style="margin-top: var(--space-sm);">Simulasikan Kondisi Kejadian</h3>
+              <p style="font-size: 0.95rem; color: var(--on-surface-variant);">
+                Centang unsur yang terbukti muncul dalam kejadian yang sedang Anda amati atau tangani.
+              </p>
+
+              <div class="toggle-list">
+                <label class="criteria-row" id="row-power">
+                  <span class="criteria-text">
+                    <strong>1. Ketidakseimbangan Kuasa</strong>
+                    <span>Pelaku memiliki dominasi fisik, status sosial, ekonomi, informasi, atau mayoritas budaya atas korban.</span>
+                  </span>
+                  <input type="checkbox" id="chk-power" onchange="evaluateCriteria()">
+                </label>
+
+                <label class="criteria-row" id="row-repeat">
+                  <span class="criteria-text">
+                    <strong>2. Berulang atau Berpotensi Berulang</strong>
+                    <span>Terjadi lebih dari sekali (boleh berbeda bentuk, lokasi, atau pelaku) atau berpola mengancam.</span>
+                  </span>
+                  <input type="checkbox" id="chk-repeat" onchange="evaluateCriteria()">
+                </label>
+
+                <label class="criteria-row" id="row-intent">
+                  <span class="criteria-text">
+                    <strong>3. Niat Sengaja Menyakiti</strong>
+                    <span>Agresi proaktif yang disengaja untuk melukai fisik, emosional, atau reputasi sosial korban.</span>
+                  </span>
+                  <input type="checkbox" id="chk-intent" onchange="evaluateCriteria()">
+                </label>
+              </div>
+
+              <div class="field-group">
+                <label class="field-label" for="powerCapitalSelect">Jenis Modal Kuasa yang Dominan (jika ada)</label>
+                <select id="powerCapitalSelect" class="field-select" onchange="evaluateCriteria()">
+                  <option value="none">Tidak ada ketimpangan kuasa yang menonjol</option>
+                  <option value="Fisik">Modal Fisik (ukuran tubuh atau tenaga lebih kuat)</option>
+                  <option value="Simbolik">Modal Simbolik (barang/atribut bergengsi yang membedakan)</option>
+                  <option value="Ekonomi">Modal Ekonomi (perbedaan kemampuan finansial)</option>
+                  <option value="Informasi">Modal Informasi (memegang gosip atau rahasia korban)</option>
+                  <option value="Budaya">Modal Budaya (norma kelompok mayoritas terhadap minoritas/santri baru)</option>
+                </select>
+              </div>
+
+              <div class="verdict-box" id="verdictBox" data-status="ok">
+                <span class="chip" id="verdictChip">Hasil Analisis</span>
+                <div class="verdict-title" id="verdictTitle">Belum Ada Kriteria Dipilih</div>
+                <p id="verdictDesc" style="margin: 0; font-size: 0.95rem;">
+                  Centang kondisi di atas untuk melihat klasifikasi insiden dan rekomendasi tindakan Satgas.
+                </p>
+              </div>
+            </div>
+
+            <!-- Right: Example vs Non-Example Case Explorer -->
+            <div class="panel">
+              <span class="chip" data-status="warn">Studi Kasus Toolkit</span>
+              <h3 class="subhead" style="margin-top: var(--space-sm);">Bandingkan Contoh vs Non-Contoh</h3>
+              <p style="font-size: 0.95rem; color: var(--on-surface-variant);">
+                Pilih jenis perilaku di bawah ini untuk melihat mengapa dua kejadian yang tampak mirip menghasilkan keputusan berbeda.
+              </p>
+
+              <div class="case-tabs" role="group" aria-label="Pilih kategori kasus">
+                <button type="button" class="btn-pill is-selected" data-case="0" onclick="selectCase(0, true)">Fisik</button>
+                <button type="button" class="btn-pill" data-case="1" onclick="selectCase(1, true)">Verbal &amp; Tertulis</button>
+                <button type="button" class="btn-pill" data-case="2" onclick="selectCase(2, true)">Relasional</button>
+                <button type="button" class="btn-pill" data-case="3" onclick="selectCase(3, true)">Siber</button>
+                <button type="button" class="btn-pill" data-case="4" onclick="selectCase(4, true)">Properti</button>
+              </div>
+
+              <div id="caseDisplay">
+                <div class="compare-grid">
+                  <article class="compare-card" id="caseNonExample">
+                    <span class="chip" id="nonExBadge">Bukan Bullying</span>
+                    <h4 id="nonExTitle">Judul Non-Contoh</h4>
+                    <p id="nonExBody">Deskripsi skenario.</p>
+                    <div class="compare-verdict" id="nonExReason">Alasan toolkit.</div>
+                  </article>
+                  <article class="compare-card is-bullying" id="caseExample">
+                    <span class="chip" data-status="alert" id="exBadge">Bullying Terkonfirmasi</span>
+                    <h4 id="exTitle">Judul Contoh</h4>
+                    <p id="exBody">Deskripsi skenario.</p>
+                    <div class="compare-verdict" id="exReason">Alasan toolkit.</div>
+                  </article>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- SECTION 03: INTERACTIVE 5-STEP HANDLING FLOWCHART -->
+      <section id="alur-penanganan" class="b5-container section-block">
+        <div class="b5-reading-measure">
+          <span class="kicker">Bagian 03 · Diagram Alur Penanganan Terstandar</span>
+          <h2 class="section-heading">Alur Kerja 5 Langkah: Dari Laporan hingga Tindak Lanjut</h2>
+          <p>
+            Ketika laporan masuk—baik di sekolah umum, madrasah, maupun pondok pesantren—penanganan tidak boleh bergantung pada selera pribadi. Klik setiap simpul langkah pada diagram di bawah untuk meninjau tugas, batas waktu, dan instrumen resminya.
+          </p>
+        </div>
+
+        <div class="flow-diagram-card">
+          <!-- Vector Flow Schematic -->
+          <div class="flow-svg-box">
+            <svg viewBox="0 0 880 124" width="880" height="124" style="min-width: 680px; width: 100%; height: auto; display: block;" role="img" aria-label="Skema alur penanganan 5 langkah dan cabang keputusan">
+              <title>Diagram Alur Penanganan 5 Langkah</title>
+              <!-- Connectors -->
+              <line x1="148" y1="45" x2="188" y2="45" stroke="var(--primary)" stroke-width="2.5" />
+              <polygon points="188,45 180,40 180,50" fill="var(--primary)" />
+              <line x1="322" y1="45" x2="362" y2="45" stroke="var(--primary)" stroke-width="2.5" />
+              <polygon points="362,45 354,40 354,50" fill="var(--primary)" />
+              <line x1="496" y1="45" x2="536" y2="45" stroke="var(--primary)" stroke-width="2.5" />
+              <polygon points="536,45 528,40 528,50" fill="var(--primary)" />
+              <line x1="670" y1="45" x2="710" y2="45" stroke="var(--primary)" stroke-width="2.5" />
+              <polygon points="710,45 702,40 702,50" fill="var(--primary)" />
+
+              <!-- Step 1 -->
+              <rect id="svgFlowRect0" x="14" y="14" width="134" height="62" rx="8" fill="var(--primary)" stroke="var(--primary)" stroke-width="2" />
+              <text id="svgFlowNum0" x="26" y="34" font-family="var(--font-label)" font-size="10.5" font-weight="800" fill="var(--on-primary)">LANGKAH 01</text>
+              <text id="svgFlowLbl0" x="26" y="52" font-family="var(--font-headline)" font-size="12.5" font-weight="700" fill="var(--on-primary)">Definisi &amp; Risiko</text>
+
+              <!-- Step 2 -->
+              <rect id="svgFlowRect1" x="188" y="14" width="134" height="62" rx="8" fill="var(--background)" stroke="var(--outline-variant)" stroke-width="2" />
+              <text id="svgFlowNum1" x="200" y="34" font-family="var(--font-label)" font-size="10.5" font-weight="800" fill="var(--primary)">LANGKAH 02</text>
+              <text id="svgFlowLbl1" x="200" y="52" font-family="var(--font-headline)" font-size="12.5" font-weight="700" fill="var(--on-surface)">Satgas &amp; SEL</text>
+
+              <!-- Step 3 -->
+              <rect id="svgFlowRect2" x="362" y="14" width="134" height="62" rx="8" fill="var(--background)" stroke="var(--outline-variant)" stroke-width="2" />
+              <text id="svgFlowNum2" x="374" y="34" font-family="var(--font-label)" font-size="10.5" font-weight="800" fill="var(--primary)">LANGKAH 03</text>
+              <text id="svgFlowLbl2" x="374" y="52" font-family="var(--font-headline)" font-size="12.5" font-weight="700" fill="var(--on-surface)">Pelaporan Aman</text>
+
+              <!-- Step 4 -->
+              <rect id="svgFlowRect3" x="536" y="14" width="134" height="62" rx="8" fill="var(--background)" stroke="var(--outline-variant)" stroke-width="2" />
+              <text id="svgFlowNum3" x="548" y="34" font-family="var(--font-label)" font-size="10.5" font-weight="800" fill="var(--primary)">LANGKAH 04</text>
+              <text id="svgFlowLbl3" x="548" y="52" font-family="var(--font-headline)" font-size="12.5" font-weight="700" fill="var(--on-surface)">Investigasi 2–10h</text>
+
+              <!-- Step 5 -->
+              <rect id="svgFlowRect4" x="710" y="14" width="154" height="62" rx="8" fill="var(--background)" stroke="var(--outline-variant)" stroke-width="2" />
+              <text id="svgFlowNum4" x="722" y="34" font-family="var(--font-label)" font-size="10.5" font-weight="800" fill="var(--primary)">LANGKAH 05</text>
+              <text id="svgFlowLbl4" x="722" y="52" font-family="var(--font-headline)" font-size="12.5" font-weight="700" fill="var(--on-surface)">Keputusan &amp; Pantau</text>
+
+              <!-- SLA annotation strip -->
+              <rect x="362" y="88" width="308" height="24" rx="4" fill="var(--warning-container)" />
+              <text x="516" y="104" text-anchor="middle" font-family="var(--font-label)" font-size="10.5" font-weight="700" fill="var(--on-warning-container)">TENGGAT WAJIB: MULAI ≤ 2 HARI · TUNTAS ≤ 10 HARI SEKOLAH</text>
+
+              <rect x="710" y="88" width="154" height="24" rx="4" fill="var(--positive-container)" />
+              <text x="787" y="104" text-anchor="middle" font-family="var(--font-label)" font-size="10.5" font-weight="700" fill="var(--secondary)">PEMULIHAN &amp; ARSIP</text>
+            </svg>
+          </div>
+
+          <!-- Clickable Step Buttons -->
+          <div class="flow-steps-bar" role="group" aria-label="Pilih langkah penanganan">
+            <button type="button" class="flow-node-btn is-active" data-flow="0" onclick="selectFlowStep(0, true)">
+              <span class="flow-node-num">Langkah 01</span>
+              <span class="flow-node-title">Definisi &amp; Faktor Risiko</span>
+              <span class="flow-node-sla">Bulan ke-1 Ajaran</span>
+            </button>
+            <button type="button" class="flow-node-btn" data-flow="1" onclick="selectFlowStep(1, true)">
+              <span class="flow-node-num">Langkah 02</span>
+              <span class="flow-node-title">Satgas &amp; Rencana Aksi</span>
+              <span class="flow-node-sla">Rapat 2 Mingguan</span>
+            </button>
+            <button type="button" class="flow-node-btn" data-flow="2" onclick="selectFlowStep(2, true)">
+              <span class="flow-node-num">Langkah 03</span>
+              <span class="flow-node-title">Prosedur Pelaporan</span>
+              <span class="flow-node-sla">Lisan / Anonim / QR</span>
+            </button>
+            <button type="button" class="flow-node-btn" data-flow="3" onclick="selectFlowStep(3, true)">
+              <span class="flow-node-num">Langkah 04</span>
+              <span class="flow-node-title">Investigasi Terpisah</span>
+              <span class="flow-node-sla">2–10 Hari Sekolah</span>
+            </button>
+            <button type="button" class="flow-node-btn" data-flow="4" onclick="selectFlowStep(4, true)">
+              <span class="flow-node-num">Langkah 05</span>
+              <span class="flow-node-title">Keputusan &amp; Follow-Up</span>
+              <span class="flow-node-sla">Berkelanjutan</span>
+            </button>
+          </div>
+
+          <!-- Detail Panel (adjacent in DOM for spatial contiguity) -->
+          <div class="flow-detail-grid" id="flowDetailPanel">
+            <div>
+              <span class="chip" data-status="info" id="flowDetailTag">Tahap Sistemik</span>
+              <h3 class="subhead" id="flowDetailTitle" style="margin-top: var(--space-sm);">Judul Langkah</h3>
+              <p id="flowDetailSummary">Ringkasan langkah.</p>
+              <ul class="flow-list" id="flowDetailBullets"></ul>
+            </div>
+            <aside class="flow-meta-box" aria-label="Parameter operasional langkah">
+              <div class="flow-meta-item">
+                <div class="flow-meta-label">Aktor Penanggung Jawab</div>
+                <div id="flowDetailActors"></div>
+              </div>
+              <div class="flow-meta-item">
+                <div class="flow-meta-label">Batas Waktu &amp; Frekuensi</div>
+                <div id="flowDetailSla"></div>
+              </div>
+              <div class="flow-meta-item">
+                <div class="flow-meta-label">Instrumen / Formulir Toolkit</div>
+                <div id="flowDetailForms"></div>
+              </div>
+            </aside>
+          </div>
+        </div>
+      </section>
+
+      <!-- SECTION 04: B5 ROLE-BASED GUIDANCE CARDS -->
+      <section id="kartu-panduan" class="b5-sheet-band">
+        <div class="b5-container">
+          <div class="b5-reading-measure">
+            <span class="kicker">Bagian 04 · Kartu Panduan Praktis Format B5</span>
+            <h2 class="section-heading">Panduan Peran Ekosistem: Rumah, Sekolah, Masjid &amp; Pesantren</h2>
+            <p>
+              Pencegahan perundungan hanya efektif bila seluruh lingkungan yang mengasuh anak berbicara dengan bahasa nilai yang sama. Kelima lembar panduan B5 di bawah ini tersedia penuh dan dapat disaring sesuai peran Anda.
+            </p>
+          </div>
+
+          <div class="filter-bar" role="group" aria-label="Saring kartu panduan berdasarkan peran">
+            <button type="button" class="btn-pill is-selected" data-role="all" aria-pressed="true" onclick="filterRoleCards('all', this)">Semua Peran (5)</button>
+            <button type="button" class="btn-pill" data-role="parent" aria-pressed="false" onclick="filterRoleCards('parent', this)">Orang Tua &amp; Keluarga</button>
+            <button type="button" class="btn-pill" data-role="leader" aria-pressed="false" onclick="filterRoleCards('leader', this)">Pimpinan Sekolah &amp; Pesantren</button>
+            <button type="button" class="btn-pill" data-role="teacher" aria-pressed="false" onclick="filterRoleCards('teacher', this)">Guru, Ustadz &amp; Musyrif</button>
+            <button type="button" class="btn-pill" data-role="student" aria-pressed="false" onclick="filterRoleCards('student', this)">Siswa &amp; Santri Saksi</button>
+            <button type="button" class="btn-pill" data-role="sports" aria-pressed="false" onclick="filterRoleCards('sports', this)">Olahraga &amp; Pelatih</button>
+          </div>
+
+          <div class="b5-cards-grid" id="b5CardsGrid">
+            <!-- Card 1: Parents & Home -->
+            <article class="b5-card" data-role="parent" data-accent="info">
+              <div class="b5-card-top">
+                <span class="b5-page-tag">Lembar B5 · 01</span>
+                <span class="chip" data-status="info">Keluarga &amp; Rumah</span>
+              </div>
+              <h3>Membentuk Empati &amp; Daya Tahan di Rumah</h3>
+              <ul class="b5-points">
+                <li><strong>Teladan kasih sayang:</strong> Rumah adalah madrasah pertama. Tunjukkan kelembutan antar-pasangan, dengar keluh kesah anak, dan hindari kekerasan fisik maupun verbal.</li>
+                <li><strong>Spiritualitas penuh rahmat:</strong> Kenalkan sifat Tuhan yang Maha Pengasih dan Maha Penyayang (<em>Al-Rahman &amp; Al-Raheem</em>) serta keteladanan akhlak mulia Nabi Muhammad SAW, bukan ancaman yang keras.</li>
+                <li><strong>Tattling vs Telling:</strong> Ajarkan perbedaan <em>mengadu iseng</em> (ingin menjatuhkan teman) dengan <em>melapor demi keselamatan</em> (memberi tahu orang dewasa saat ada yang terancam).</li>
+                <li><strong>Kendalikan paparan kekerasan layar:</strong> Riset Kaiser Family Foundation mencatat remaja usia 8–18 tahun rata-rata menatap layar 7,5 jam/hari; tetapkan aturan tontonan, bangun sistem <em>buddy</em> pergi-pulang, dan pertimbangkan latihan bela diri untuk disiplin diri.</li>
+              </ul>
+              <details class="b5-details">
+                <summary>Lihat 10 Tanda Anak Dirundung &amp; Langkah Jika Anak Korban/Pelaku</summary>
+                <ul class="b5-signs-grid">
+                  <li>Menolak berangkat sekolah atau pondok</li>
+                  <li>Menghindari hobi yang dulu disukai</li>
+                  <li>Penurunan nilai akademik tiba-tiba</li>
+                  <li>Memar atau goresan tanpa penjelasan</li>
+                  <li>Pernyataan merendahkan diri sendiri</li>
+                  <li>Sakit perut, pusing, atau menangis berulang</li>
+                  <li>Terisolasi dan minim teman sebaya</li>
+                  <li>Pulang lapar karena bekal/uang hilang</li>
+                  <li>Murung atau gelisah usai membuka gawai</li>
+                  <li>Perubahan pola tidur dan mimpi buruk</li>
+                </ul>
+                <p style="font-size: 0.92rem; margin-top: var(--space-sm); color: var(--on-surface-variant);">
+                  <strong>Jika anak korban:</strong> minta kebijakan tertulis sekolah, lapor segera, dan kawal berjenjang. <strong>Jika anak pelaku:</strong> hentikan seketika dengan pencabutan hak istimewa, ajak refleksi dampak pada perasaan korban, serta latih kendali amarah dan komunikasi damai.
+                </p>
+              </details>
+              <div class="b5-callout">
+                <strong>Prinsip Inti Orang Tua</strong>
+                Prasangka bukan sifat bawaan lahir; anak meniru sikap hormat terhadap perbedaan ras, suku, agama, dan disabilitas dari orang dewasa di rumahnya.
+              </div>
+            </article>
+
+            <!-- Card 2: Principals & Pesantren Leaders -->
+            <article class="b5-card" data-role="leader" data-accent="warn">
+              <div class="b5-card-top">
+                <span class="b5-page-tag">Lembar B5 · 02</span>
+                <span class="chip" data-status="warn">Pimpinan &amp; Pengasuh</span>
+              </div>
+              <h3>Tata Kelola Sekolah, Masjid &amp; Pondok Pesantren</h3>
+              <ul class="b5-points">
+                <li><strong>Susun aturan secara partisipatif:</strong> Hindari aturan sepihak. Libatkan guru, ustadz, staf asrama, dan konselor agar seluruh tim memiliki komitmen bersama.</li>
+                <li><strong>Audit iklim &amp; Zona Bebas Perundungan:</strong> Survei siswa, wali murid, dan staf untuk memetakan jam serta lokasi kejadian; pasang penanda kode etik yang jelas.</li>
+                <li><strong>Awasi titik buta lingkungan:</strong> Tingkatkan kehadiran pengawas di lorong, tangga, kamar mandi, ruang ganti, asrama, serta area luar masjid/mushala.</li>
+                <li><strong>Ruang aman &amp; dialog sebaya:</strong> Di masjid atau pesantren, sediakan forum aman bagi remaja/santri untuk bercerita dan berlatih dialog percaya diri (seperti model pelatihan remaja <em>INGYouth</em>).</li>
+              </ul>
+              <div class="b5-callout">
+                <strong>Aturan Emas Kepemimpinan</strong>
+                BERTINDAK SEGERA saat insiden terjadi. Pembiaran oleh kepala sekolah atau pengasuh dibaca sebagai persetujuan tidak langsung yang memperkuat pelaku.
+              </div>
+            </article>
+
+            <!-- Card 3: Teachers, Ustadz & Dorm Mentors -->
+            <article class="b5-card" data-role="teacher" data-accent="ok">
+              <div class="b5-card-top">
+                <span class="b5-page-tag">Lembar B5 · 03</span>
+                <span class="chip">Guru &amp; Musyrif</span>
+              </div>
+              <h3>Pengawasan Transisi &amp; Disiplin Restoratif</h3>
+              <ul class="b5-points">
+                <li><strong>Waspadai jam tanpa struktur:</strong> Perundungan paling sering meletus saat istirahat, makan siang, antrean asrama, perpindahan kelas, dan waktu pulang.</li>
+                <li><strong>Konsekuensi yang membangun empati:</strong> Alih-alih sekadar hukuman pasif, arahkan pelanggar membantu di kantor sekolah, menulis esai tokoh kemanusiaan, mendampingi belajar adik kelas, atau mengawasi kebaikan di lapangan.</li>
+                <li><strong>Program mingguan “Tertangkap Berbuat Baik”:</strong> Setiap pekan umumkan <em>Siswa/Santri Peduli Pekan Ini</em> berdasarkan aksi tolong-menolong nyata yang diamati guru.</li>
+                <li><strong>Hadirkan narasumber keberagaman:</strong> Undang edukator lintas budaya/agama atau tayangkan webinar edukasi agar kelas terbiasa menghormati identitas yang berbeda.</li>
+              </ul>
+              <div class="b5-callout">
+                <strong>Pengaruh Pendidik</strong>
+                Satu orang guru atau ustadz yang sungguh-sungguh peduli dan adil mampu mengubah lintasan rasa aman seorang murid sepanjang masa sekolahnya.
+              </div>
+            </article>
+
+            <!-- Card 4: Students & Santri Witnesses -->
+            <article class="b5-card" data-role="student" data-accent="info">
+              <div class="b5-card-top">
+                <span class="b5-page-tag">Lembar B5 · 04</span>
+                <span class="chip" data-status="info">Siswa &amp; Santri</span>
+              </div>
+              <h3>Kekuatan Saksi Aktif &amp; Ikrar Kelas/Asrama</h3>
+              <ul class="b5-points">
+                <li><strong>Posisi mayoritas yang menentukan:</strong> Sebanyak 56% pelajar pernah menyaksikan perundungan. Cara saksi bereaksi menentukan apakah pelaku merasa didukung atau dihentikan.</li>
+                <li><strong>Berani melapor ke otoritas:</strong> Segera beri tahu kepala sekolah, wali kelas, atau pengasuh asrama bila menyaksikan intimidasi.</li>
+                <li><strong>Dukung korban secara terbuka:</strong> Berdiri di sisi korban di hadapan pelaku dan ajak teman-teman lain ikut mendampingi agar pelaku kehilangan panggung kuasa.</li>
+                <li><strong>Putus rantai gosip:</strong> Jangan meneruskan rumor atau unggahan memalukan—bahkan jika Anda mengira kabar itu benar.</li>
+              </ul>
+              <div class="b5-callout">
+                <strong>3 Poin Ikrar Poster Kelas &amp; Asrama</strong>
+                1. Kami tidak akan merundung siswa/santri lain. 2. Kami akan menghentikan perundungan dengan bersuara dan meminta bantuan orang dewasa. 3. Kami akan berusaha ekstra merangkul semua teman dalam setiap kegiatan.
+              </div>
+            </article>
+
+            <!-- Card 5: Sportsmanship -->
+            <article class="b5-card" data-role="sports" data-accent="ok">
+              <div class="b5-card-top">
+                <span class="b5-page-tag">Lembar B5 · 05</span>
+                <span class="chip">Sportivitas</span>
+              </div>
+              <h3>Olahraga Bermartabat sebagai Penawar Bullying</h3>
+              <ul class="b5-points">
+                <li><strong>Aturan dasar sportivitas:</strong> Bermain jujur, mematuhi aturan pertandingan, serta menghormati keputusan wasit maupun juri meski sedang tidak sepakat.</li>
+                <li><strong>Adab pemain di lapangan:</strong> Hormati tim lawan terutama tim tamu, sapa dengan santun, hindari cemoohan (<em>trash-talk</em>), dan beri tepuk tangan atas permainan bagus lawan.</li>
+                <li><strong>Tanggung jawab pelatih:</strong> Pemain meniru setiap gerak dan ucapan pelatih; hindari komentar merendahkan saat memberi instruksi.</li>
+                <li><strong>Teladan orang tua di pinggir lapangan:</strong> Nilai keluarga jauh lebih kuat daripada pengaruh teman sebaya atau media—mulai dari hal kecil seperti berjabat tangan usai laga.</li>
+              </ul>
+              <div class="b5-callout">
+                <strong>Etika Menang &amp; Kalah</strong>
+                Sportivitas sejati adalah merayakan kemenangan dengan kerendahan hati dan menerima kekalahan dengan lapang dada serta kehormatan.
+              </div>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- SECTION 05: EMPIRICAL DATA CHART -->
+      <section id="data-empiris" class="b5-container section-block">
+        <div class="b5-reading-measure">
+          <span class="kicker">Bagian 05 · Bukti Empiris &amp; Efektivitas</span>
+          <h2 class="section-heading">Mengapa Pencegahan Terpadu Menekan Insiden hingga Separuhnya</h2>
+          <p>
+            Data dari survei nasional maupun regional memperlihatkan dua kenyataan penting: kelompok siswa yang tampak berbeda menghadapi tekanan jauh lebih tinggi, dan program pencegahan yang konsisten menghasilkan penurunan laporan perundungan secara drastis.
+          </p>
+        </div>
+
+        <div class="chart-panel">
+          <h3 class="chart-title">Perbandingan Indikator Kerentanan, Dampak Sekolah, dan Reduksi Program</h3>
+          <p class="chart-sub">Persentase temuan dari survei pendidikan nasional, survei pelajar Muslim MMAV/regional, serta meta-evaluasi program pencegahan.</p>
+
+          <div class="chart-svg-box">
+            <svg class="chart-svg" viewBox="0 0 760 330" role="img" aria-label="Grafik batang horizontal statistik prevalensi dan efektivitas pencegahan bullying">
+              <title>Grafik Data Statistik Perundungan dan Efektivitas Pencegahan</title>
+              <!-- Reference target zone (0 - 15% low risk zone) -->
+              <rect x="260" y="24" width="72" height="260" fill="var(--range-band-fill)" />
+              <line x1="332" y1="24" x2="332" y2="284" stroke="var(--tertiary)" stroke-width="1.5" stroke-dasharray="4 4" />
+              <text x="264" y="16" font-family="var(--font-label)" font-size="10.5" font-weight="700" fill="var(--secondary)">Ambang Sasaran Rendah (&lt;15%)</text>
+
+              <!-- Vertical gridlines -->
+              <line x1="260" y1="24" x2="260" y2="284" stroke="var(--outline)" stroke-width="1.5" />
+              <line x1="380" y1="24" x2="380" y2="284" stroke="var(--outline-variant)" stroke-width="1" />
+              <line x1="500" y1="24" x2="500" y2="284" stroke="var(--outline-variant)" stroke-width="1" />
+              <line x1="620" y1="24" x2="620" y2="284" stroke="var(--outline-variant)" stroke-width="1" />
+              <line x1="740" y1="24" x2="740" y2="284" stroke="var(--outline-variant)" stroke-width="1" />
+
+              <!-- Axis labels -->
+              <text x="260" y="304" text-anchor="middle" font-family="var(--font-label)" font-size="11" fill="var(--on-surface-variant)">0%</text>
+              <text x="380" y="304" text-anchor="middle" font-family="var(--font-label)" font-size="11" fill="var(--on-surface-variant)">25%</text>
+              <text x="500" y="304" text-anchor="middle" font-family="var(--font-label)" font-size="11" fill="var(--on-surface-variant)">50%</text>
+              <text x="620" y="304" text-anchor="middle" font-family="var(--font-label)" font-size="11" fill="var(--on-surface-variant)">75%</text>
+              <text x="740" y="304" text-anchor="middle" font-family="var(--font-label)" font-size="11" fill="var(--on-surface-variant)">100%</text>
+
+              <!-- Row 1: 15% absenteeism -->
+              <text x="248" y="50" text-anchor="end" font-family="var(--font-body)" font-size="12" font-weight="700" fill="var(--on-surface)">Absensi akibat takut dirundung</text>
+              <rect x="260" y="36" width="72" height="20" rx="3" fill="var(--data-1)" />
+              <text x="340" y="50" font-family="var(--font-label)" font-size="12" font-weight="800" fill="var(--on-surface)">15%</text>
+
+              <!-- Row 2: 28% grades 6-12 -->
+              <text x="248" y="88" text-anchor="end" font-family="var(--font-body)" font-size="12" font-weight="700" fill="var(--on-surface)">Siswa kelas 6–12 alami bullying</text>
+              <rect x="260" y="74" width="134" height="20" rx="3" fill="var(--data-1)" />
+              <text x="402" y="88" font-family="var(--font-label)" font-size="12" font-weight="800" fill="var(--on-surface)">28%</text>
+
+              <!-- Row 3: 41% staff witness weekly -->
+              <text x="248" y="126" text-anchor="end" font-family="var(--font-body)" font-size="12" font-weight="700" fill="var(--on-surface)">Staf sekolah lihat insiden / minggu</text>
+              <rect x="260" y="112" width="197" height="20" rx="3" fill="var(--data-4)" />
+              <text x="465" y="126" font-family="var(--font-label)" font-size="12" font-weight="800" fill="var(--on-surface)">41%</text>
+
+              <!-- Row 4: 50% in front of teachers -->
+              <text x="248" y="164" text-anchor="end" font-family="var(--font-body)" font-size="12" font-weight="700" fill="var(--on-surface)">Ejekan terjadi di depan staf (MMAV)</text>
+              <rect x="260" y="150" width="240" height="20" rx="3" fill="var(--data-3)" />
+              <text x="508" y="164" font-family="var(--font-label)" font-size="12" font-weight="800" fill="var(--on-warning-container)">50%</text>
+
+              <!-- Row 5: 56% student witnesses -->
+              <text x="248" y="202" text-anchor="end" font-family="var(--font-body)" font-size="12" font-weight="700" fill="var(--on-surface)">Siswa pernah menyaksikan langsung</text>
+              <rect x="260" y="188" width="269" height="20" rx="3" fill="var(--data-1)" />
+              <text x="537" y="202" font-family="var(--font-label)" font-size="12" font-weight="800" fill="var(--on-surface)">56%</text>
+
+              <!-- Row 6: 80% Northern Virginia Muslim youth -->
+              <text x="248" y="240" text-anchor="end" font-family="var(--font-body)" font-size="12" font-weight="700" fill="var(--on-surface)">Remaja Muslim hadapi ejekan (MMAV)</text>
+              <rect x="260" y="226" width="384" height="20" rx="3" fill="var(--error)" />
+              <text x="652" y="240" font-family="var(--font-label)" font-size="12" font-weight="800" fill="var(--error)">80%</text>
+
+              <!-- Row 7: >=50% reduction -->
+              <text x="248" y="278" text-anchor="end" font-family="var(--font-body)" font-size="12" font-weight="700" fill="var(--secondary)">Reduksi laporan lewat pencegahan</text>
+              <rect x="260" y="264" width="240" height="20" rx="3" fill="var(--tertiary)" />
+              <text x="508" y="278" font-family="var(--font-label)" font-size="12" font-weight="800" fill="var(--secondary)">≥ 50% (Turun)</text>
+            </svg>
+          </div>
+        </div>
+      </section>
+
+      <!-- SECTION 06: PERSISTENT READINESS CHECKLIST & FORMS DIRECTORY -->
+      <section id="checklist-satgas" class="b5-sheet-band">
+        <div class="b5-container">
+          <div class="b5-reading-measure">
+            <span class="kicker">Bagian 06 · Daftar Periksa Kesiapan &amp; Lampiran Instrumen</span>
+            <h2 class="section-heading">Audit Kesiapan Sekolah atau Pondok Pesantren Anda</h2>
+            <p>
+              Tandai komponen yang sudah berjalan di lembaga Anda. Progres checklist ini tersimpan otomatis selama sesi Anda di ruang kerja ini dan dapat direset kapan saja.
+            </p>
+          </div>
+
+          <div class="checklist-card">
+            <div class="readiness-meter">
+              <div class="readiness-head">
+                <div>
+                  <span class="metric-label" style="display: block; margin-bottom: var(--space-xs);">Skor Kesiapan Sistem Pencegahan</span>
+                  <strong id="readinessSummaryText" class="tabular" style="font-size: 1.15rem;">0 dari 8 standar terpenuhi (0%)</strong>
+                </div>
+                <span class="chip" id="readinessStatusChip" data-status="warn">Perlu Persiapan Awal</span>
+              </div>
+              <div class="readiness-bar-track" aria-hidden="true">
+                <div class="readiness-bar-fill" id="readinessBarFill"></div>
+              </div>
+            </div>
+
+            <div class="checklist-items" id="checklistContainer"></div>
+
+            <div class="checklist-actions">
+              <span id="checklistStatusNote" style="font-size: 0.9375rem; color: var(--on-surface-variant);">
+                Mulai dengan mencentang standar pertama yang sudah dimiliki sekolah atau pesantren Anda.
+              </span>
+              <div style="display: flex; flex-wrap: wrap; gap: var(--space-sm);">
+                <button type="button" class="btn btn-secondary" id="resetChecklistBtn" onclick="handleResetChecklist(this)">Reset Checklist</button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Official Forms Inventory Table -->
+          <div class="table-wrap" aria-label="Daftar instrumen formulir resmi toolkit">
+            <table>
+              <thead>
+                <tr>
+                  <th>Kategori Lampiran</th>
+                  <th>Nama Instrumen / Formulir</th>
+                  <th>Fungsi Utama dalam Siklus Penanganan</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><span class="chip" data-status="info">Keluarga</span></td>
+                  <td><strong>Surat Kemitraan &amp; Panduan Percakapan Orang Tua</strong></td>
+                  <td>Notifikasi awal investigasi, pemberitahuan hasil keputusan resmi, dan panduan diskusi caregiver–anak di rumah.</td>
+                </tr>
+                <tr>
+                  <td><span class="chip" data-status="warn">Pelaporan</span></td>
+                  <td><strong>Formulir Laporan Umum, Anonim, Lisan &amp; Kode QR</strong></td>
+                  <td>Format khusus jenjang dasar dan menengah; memuat tanggal, lokasi, pihak terlibat, wujud perilaku, dan saksi.</td>
+                </tr>
+                <tr>
+                  <td><span class="chip">Investigasi</span></td>
+                  <td><strong>Checklist Proses, Tinjauan Data &amp; Wawancara 12 Poin</strong></td>
+                  <td>Memeriksa catatan absensi/UKS dan mewawancarai korban, terlapor, saksi, serta guru inti secara terpisah.</td>
+                </tr>
+                <tr>
+                  <td><span class="chip">Keputusan</span></td>
+                  <td><strong>Lembar Keputusan, Dukungan-Konsekuensi &amp; Tindak Lanjut</strong></td>
+                  <td>Memverifikasi 3 kriteria bullying, menetapkan rencana pemulihan dan pembinaan, lalu mengecek penghentian kasus.</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- FOOTER / SOURCE CREDITS -->
+    <footer class="doc-footer">
+      <div class="b5-container">
+        <div class="b5-reading-measure">
+          <h3 class="subhead" style="color: var(--on-surface);">Rujukan Sumber &amp; Kerangka Ilmiah</h3>
+          <p>
+            Seluruh data prevalensi, prinsip pendidikan keluarga-masjid, definisi operasional, dan prosedur investigasi 2–10 hari dalam panduan visual ini disusun berdasarkan dokumen sumber berikut:
+          </p>
+          <ul class="source-list">
+            <li><strong>Bullying Prevention Guide (For Parents, Teachers, School Administrators &amp; Community Members)</strong> — Islamic Center of Greater Cincinnati’s Muslim Mothers Against Violence (MMAV) dan Islamic Networks Group (ING).</li>
+            <li><strong>Bullying Prevention Toolkit</strong> — Wisconsin Department of Public Instruction (Jessica Frain &amp; Libby Strunz) bersama Dr. Chad Rose, Mizzou Ed Bully Prevention Lab, University of Missouri (merujuk definisi CDC Gladden dkk., 2014 serta domain NCES, 2022).</li>
+            <li><strong>Handbook of Bullying in Schools: An International Perspective</strong> — disunting oleh Shane R. Jimerson, Susan M. Swearer, dan Dorothy L. Espelage (2010), mencakup riset lintas negara oleh Olweus (1993), Nansel dkk. (2001), dan Merrell dkk. (2008).</li>
+          </ul>
+        </div>
+      </div>
+    </footer>
+  </div>
+
+  <api-shim></api-shim>
+  <script>
+    // ═══ DATA: Scrollytelling 6 Beats ═════════════════════════════════════════
+    const STEPS = [
+      {
+        title: `1. Realita Tersembunyi di Ruang Belajar`,
+        body: `Survei menunjukkan 1 dari 3 hingga 4 siswa pernah dirundung di sekolah, dan 160.000 anak absen setiap hari karena rasa takut. Bagi siswa Muslim atau minoritas yang tampak berbeda, survei regional mencatat 50%–80% mengalami ejekan—separuhnya terjadi tepat di hadapan guru atau staf yang belum terlatih merespons.`,
+        highlight: `Temuan kunci: 56% pelajar pernah menjadi saksi, menjadikan penguatan saksi sebagai titik balik pencegahan.`
+      },
+      {
+        title: `2. Tiga Syarat Mutlak Definisi Bullying`,
+        body: `Mengacu definisi CDC, perundungan bukan pertengkaran sesaat. Ia mensyaratkan tiga komponen serentak: ketidakseimbangan kuasa (mencakup modal fisik, simbolik, ekonomi, informasi, atau budaya), kejadian berulang atau berpotensi berulang lintas waktu/lokasi, serta niat sengaja untuk melukai.`,
+        highlight: `Penting: Perilaku agresif satu kali tanpa ketimpangan kuasa tetap melanggar disiplin, namun tidak diklasifikasikan sebagai bullying.`
+      },
+      {
+        title: `3. Lima Wajah Perundungan & Titik Buta Lokasi`,
+        body: `Perundungan tampil dalam wujud verbal (paling umum), relasional atau pengucilan, fisik (termasuk menarik jilbab atau mendorong), siber lewat ponsel, serta perusakan barang milik. Di sekolah maupun pondok pesantren, pelaku menyasar area minim pengawasan: lorong, tangga, kamar mandi, asrama, hingga grup pesan digital.`,
+        highlight: `Pemetaan iklim sekolah dan pengawasan ruang transisi menutup peluang terbesar terjadinya intimidasi.`
+      },
+      {
+        title: `4. Satgas Lintas Peran & Pembelajaran Sosial Emosional`,
+        body: `Pencegahan dimulai dari pembentukan Satgas Pencegahan Perundungan yang wajib menyertakan pimpinan sekolah atau pengasuh pesantren, guru/ustadz, konselor BK, dan wali asrama. Satgas rapat dua mingguan untuk membaca data iklim belajar dan mengintegrasikan Pembelajaran Sosial Emosional (SEL) sejak bulan pertama ajaran.`,
+        highlight: `Kunci keberhasilan: Aturan yang disusun partisipatif bersama staf melahirkan rasa memiliki, bukan sekadar papan larangan.`
+      },
+      {
+        title: `5. Pelaporan Rahasia & Investigasi Wajib 2–10 Hari`,
+        body: `Semua orang dewasa di sekolah—termasuk petugas kebersihan, sopir, satpam, dan perawat UKS—harus dilatih menerima laporan lisan, tertulis, maupun anonim lewat kotak saran atau kode QR. Investigasi awal wajib dimulai maksimal 2 hari sekolah, dengan wawancara terpisah di ruang tertutup, dan rampung paling lambat 10 hari sekolah.`,
+        highlight: `Penegakan SLA 2–10 hari mencegah laporan mengendap sekaligus melindungi identitas pelapor.`
+      },
+      {
+        title: `6. Keputusan Adil, Pemulihan & Reduksi Terukur`,
+        body: `Setelah meninjau catatan absensi, kunjungan UKS, dan hasil wawancara, Satgas mengisi Lembar Keputusan Investigasi. Korban menerima rencana keamanan dan pemulihan; pelaku mendapat konsekuensi tegas disertai pembinaan keterampilan sosial dan empati, lalu dipantau lewat Formulir Tindak Lanjut. Riset menunjukkan sistem ini menekan perundungan 50% atau lebih.`,
+        highlight: `Hasil akhir: Sekolah dan pesantren berubah dari ruang yang cemas menjadi lingkungan belajar yang aman dan bermartabat.`
+      }
+    ];
+
+    const BOARD_META = [
+      { title: `Fase 1 / 6 · Realitas & Risiko Tersembunyi`, chip: `Peringatan Dini`, status: `alert`, cap: `<strong>Ringkasan visual:</strong> Pelajar minoritas dan kelompok rentan menghadapi risiko ejekan verbal hingga 2–3 kali lipat, memicu 15% ketidakhadiran sekolah.` },
+      { title: `Fase 2 / 6 · Tiga Pilar Definisi & 5 Modal Kuasa`, chip: `Kerangka Diagnostik`, status: `info`, cap: `<strong>Ringkasan visual:</strong> Bullying terjadi di irisan Ketimpangan Kuasa + Pengulangan + Niat Menyakiti, mencakup 5 jenis modal kekuatan.` },
+      { title: `Fase 3 / 6 · Lima Wujud & Zona Rawan Sekolah/Asrama`, chip: `Peta Risiko`, status: `warn`, cap: `<strong>Ringkasan visual:</strong> Perundungan berpindah ke lorong, kamar mandi, asrama, luar masjid, dan ruang digital saat pengawasan melemah.` },
+      { title: `Fase 4 / 6 · Satgas Kolaboratif & Integrasi SEL`, chip: `Pencegahan Aktif`, status: `info`, cap: `<strong>Ringkasan visual:</strong> Langkah 1–2 membangun Satgas lintas unsur pimpinan, guru, BK, dan musyrif yang rutin berkoordinasi tiap 2 minggu.` },
+      { title: `Fase 5 / 6 · Pelaporan Aman & SLA Investigasi 2–10 Hari`, chip: `Tenggat Wajib`, status: `warn`, cap: `<strong>Ringkasan visual:</strong> Langkah 3–4 mengunci kerahasiaan berkas, mewawancara semua pihak terpisah, dan menuntaskan pemeriksaan dalam 10 hari.` },
+      { title: `Fase 6 / 6 · Keputusan, Pemulihan & Penurunan ≥50%`, chip: `Target Tercapai`, status: `ok`, cap: `<strong>Ringkasan visual:</strong> Langkah 5 memulihkan korban, membina pelaku secara restoratif, dan menekan laporan perundungan separuh lebih.` }
+    ];
+
+    // ═══ DATA: Case Studies (Example vs Non-Example) ══════════════════════════
+    const CASE_STUDIES = [
+      {
+        nonTitle: `Non-Contoh: Tangan Mengayun di Antrean`,
+        nonBody: `Saat kelas 3 mengantre ke kamar mandi sebelum istirahat, Kevin mengayunkan tangannya tanpa melihat ke belakang dan tidak sengaja mengenai perut teman di belakangnya.`,
+        nonReason: `Vonis: Bukan Bullying. Tidak ada niat menyakiti dan tidak ada ketimpangan kuasa (meski tetap perlu diingatkan soal ketertiban antrean).`,
+        exTitle: `Contoh: Menguasai Akses Kamar Mandi`,
+        exBody: `Kevin berulang kali memanfaatkan jam ke kamar mandi untuk mendorong siswa yang sama hingga murid kelas 3 lain ketakutan setiap kali hendak ke kamar mandi.`,
+        exReason: `Vonis: Bullying Fisik. Ketiga unsur terpenuhi: ada ketimpangan kuasa, niat mengintimidasi, dan pola berulang.`
+      },
+      {
+        nonTitle: `Non-Contoh: Perselisihan Pribadi Sesaat`,
+        nonBody: `Dua siswa saling membentak satu kali saat berebut peralatan olahraga di lapangan, lalu keduanya langsung dipisah oleh guru dan berdamai sore harinya.`,
+        nonReason: `Vonis: Bukan Bullying. Ini konflik sebaya setara yang terjadi satu kali tanpa pengulangan maupun dominasi kuasa.`,
+        exTitle: `Contoh: Catatan Menghina & Gestur Terarah`,
+        exBody: `Sekelompok siswa berulang kali menuliskan catatan menghina kepada Mika, menertawakan untuk mempermalukannya, serta mengarahkan gestur tangan merendahkan.`,
+        exReason: `Vonis: Bullying Verbal & Tertulis. Terjadi oleh kelompok (kuasa kolektif), berulang, dan disengaja untuk melukai secara emosional.`
+      },
+      {
+        nonTitle: `Non-Contoh: Pesta Popularitas Satu Kali`,
+        nonBody: `Connor menggelar pesta besar mengundang sekelas kecuali Jayden agar ia lebih populer menjelang pemilihan ketua kelas; Jayden kecewa karena khawatir kalah suara.`,
+        nonReason: `Vonis: Bukan Bullying. Persaingan popularitas satu kejadian belum menunjukkan pola pengucilan berulang lintas waktu.`,
+        exTitle: `Contoh: Boikot & Rumor Terencana`,
+        exBody: `Kelompok populer berulang kali menyebarkan rumor bohong tentang seorang santri baru dan menghasut teman sekamar agar tidak ada yang mau duduk atau berbicara dengannya.`,
+        exReason: `Vonis: Bullying Relasional/Sosial. Terdapat ketimpangan modal budaya/sosial, pengulangan sistematis, dan niat mengucilkan.`
+      },
+      {
+        nonTitle: `Non-Contoh: Filter Foto Keliru Satu Kali`,
+        nonBody: `Ava mengunggah satu foto tim pemandu sorak yang telah disaring agar wajahnya tampak sempurna, tanpa sadar filter itu membuat wajah teman lain tampak aneh dan ditertawakan warganet.`,
+        nonReason: `Vonis: Bukan Bullying (namun foto wajib diturunkan). Tidak ada niat menyakiti rekan tim dan belum berulang; menjadi bullying jika diulang setelah diminta berhenti.`,
+        exTitle: `Contoh: Video Kegagalan Berulang`,
+        exBody: `Kecewa gagal menjadi kapten, Ava yang sangat populer mengunggah beberapa video Brianna jatuh saat latihan agar ditertawakan dan kehilangan wibawa di tim.`,
+        exReason: `Vonis: Cyberbullying. Ada niat membalas, modal popularitas yang dominan, dan pengulangan lewat beberapa unggahan digital.`
+      },
+      {
+        nonTitle: `Non-Contoh: Sepatu Terinjak Tak Sengaja`,
+        nonBody: `Kevin tidak sengaja menginjak sepatu baru Jared hingga tergores dan enggan meminta maaf karena sedang kesal setelah permainan berakhir.`,
+        nonReason: `Vonis: Bukan Bullying. Meski tidak sopan dan perlu pembinaan etika, kejadian itu tidak disengaja dan hanya sekali.`,
+        exTitle: `Contoh: Pencurian & Perusakan Berulang`,
+        exBody: `Kevin mengambil barang milik Jared tanpa izin dan sengaja menumpahkan jus ke sepatu barunya lebih dari sekali untuk membuatnya malu di kelas.`,
+        exReason: `Vonis: Bullying Perusakan Properti. Niat merusak dan pengulangan sangat jelas.`
+      }
+    ];
+
+    // ═══ DATA: 5-Step Handling Flow Details ═══════════════════════════════════
+    const FLOW_STEPS = [
+      {
+        tag: `Langkah 01 · Pencegahan Fondasional`,
+        title: `Menyamakan Definisi, Wujud & Faktor Kerentanan`,
+        summary: `Dalam bulan pertama tahun ajaran, seluruh siswa/santri, wali murid (dalam bahasa yang dipahami), dan staf dibekali pemahaman seragam tentang arti bullying beserta contoh dan non-contohnya.`,
+        bullets: [
+          `Menetapkan 3 syarat definisi (Ketimpangan Kuasa, Pengulangan, Niat Menyakiti) agar tidak salah vonis.`,
+          `Mengenali 5 jenis perundungan: Fisik, Verbal, Relasional/Sosial, Siber, dan Perusakan Properti.`,
+          `Menerapkan lensa keadilan (<em>equity lens</em>): mewaspadai kerentanan terkait identitas agama/etnis, disabilitas, atau siswa/santri baru.`
+        ],
+        actors: `Kepala Sekolah / Pengasuh Pesantren, Guru, BK, & Wali Murid`,
+        sla: `Dilaksanakan dalam 1 bulan pertama setiap tahun ajaran baru`,
+        forms: `Materi Sosialisasi Siswa & Surat Kemitraan Sekolah–Keluarga`
+      },
+      {
+        tag: `Langkah 02 · Tata Kelola & Iklim Belajar`,
+        title: `Membentuk Satgas Pencegahan & Rencana Aksi SEL`,
+        summary: `Lembaga membentuk tim lintas keahlian yang dipimpin bersama unsur administrator untuk membaca data iklim, memetakan zona rawan, dan menanamkan perilaku prososial.`,
+        bullets: [
+          `Satgas wajib melibatkan pimpinan (administrator) karena wewenang investigasi memerlukan keputusan struktural.`,
+          `Melakukan survei iklim dan meninjau data sebelumnya (kunjungan UKS, catatan guru, absensi).`,
+          `Menjalankan 4 aksi inti: identifikasi perilaku prososial, latih keterampilan saksi (<em>bystander</em>), awasi titik rawan, dan terapkan SEL berjenjang.`
+        ],
+        actors: `Pimpinan Lembaga, Guru/Ustadz, Konselor/BK, Psikolog/Perawat, & Musyrif Asrama`,
+        sla: `Pertemuan rutin setiap 2 minggu sekali (bimonthly)`,
+        forms: `Instrumen Survei Iklim & Rencana Aksi Pencegahan Bullying`
+      },
+      {
+        tag: `Langkah 03 · Kanal Aman & Kerahasiaan`,
+        title: `Membuka Jalur Pelaporan Multi-Format`,
+        summary: `Setiap warga sekolah—termasuk sopir, petugas kebersihan, perawat, dan santri—berhak melapor melalui jalur lisan, tertulis, atau anonim (kertas maupun kode QR).`,
+        bullets: [
+          `Seluruh orang dewasa di gedung sekolah/pondok wajib dilatih cara menerima laporan tanpa menghakimi.`,
+          `Laporan Lisan staf dicatat ke Formulir Laporan Lisan dan diserahkan ke Satgas maksimal dalam 2 hari.`,
+          `Kerahasiaan mutlak: berkas disimpan aman, hanya diakses pihak berwenang, dan identitas pelapor anonim dilindungi.`
+        ],
+        actors: `Semua Staf Sekolah/Pesantren (termasuk non-mengajar), Siswa, & Wali Murid`,
+        sla: `Respons awal & pencatatan laporan lisan maksimal 2 hari sekolah`,
+        forms: `Formulir Laporan Umum, Anonim, Lisan, Jenjang Dasar/Menengah, & Survei QR`
+      },
+      {
+        tag: `Langkah 04 · Pemeriksaan Objektif`,
+        title: `Investigasi Cepat, Tinjau Data & Wawancara Terpisah`,
+        summary: `Begitu laporan diterima, Satgas segera menyelidiki laporan (termasuk dugaan pembalasan/retaliasi) dengan memeriksa rekam jejak dan mewawancarai tiap pihak secara terpisah.`,
+        bullets: [
+          `Tinjau data: laporan guru, kunjungan UKS, absensi, nilai, tanggal masuk/pindah, catatan 504/IEP atau layanan khusus.`,
+          `Wawancarai korban, terlapor, saksi, dan guru/musyrif secara TERPISAH di ruangan tertutup agar tidak terdengar orang lain.`,
+          `Gali 12 elemen wajib wawancara: peran, lokasi, waktu, pihak terlibat, saksi, pemicu (<em>antecedents</em>), konsekuensi, niat, pengulangan, luka/dampak, persepsi, dan evaluasi risiko.`
+        ],
+        actors: `Satgas Pencegahan (termasuk Pimpinan/Administrator & Guru Inti)`,
+        sla: `Mulai investigasi ≤ 2 hari sekolah; investigasi selesai ≤ 10 hari sekolah`,
+        forms: `Checklist Proses, Form Evaluasi Rekam Jejak, Form Wawancara Siswa & Guru`
+      },
+      {
+        tag: `Langkah 05 · Keputusan, Pemulihan & Evaluasi`,
+        title: `Penetapan Status, Dukungan Korban & Tindak Lanjut`,
+        summary: `Satgas rapat memutuskan apakah insiden sah sebagai bullying, menyampaikan pemberitahuan resmi kepada keluarga, memulihkan korban, membina pelaku, dan memantau keberlanjutan.`,
+        bullets: [
+          `Jika bukti belum memenuhi 3 kriteria bullying, berkas tetap diarsipkan aman dan ditangani lewat pembinaan disiplin biasa.`,
+          `Jika terkonfirmasi bullying: jalankan rencana keselamatan & pemulihan korban, serta konsekuensi + pelatihan sosial/komunikasi atau <em>Functional Behavior Assessment</em> (FBA) bagi pelaku.`,
+          `Isi Formulir Tindak Lanjut untuk memastikan insiden benar-benar berhenti dan dukungan efektif.`
+        ],
+        actors: `Satgas Pencegahan, Pimpinan, Konselor/BK, & Orang Tua/Wali Kedua Pihak`,
+        sla: `Pemberitahuan segera usai keputusan; pemantauan berkala pasca-intervensi`,
+        forms: `Lembar Keputusan Investigasi, Surat Keputusan Wali, Form Konsekuensi & Follow-Up`
+      }
+    ];
+
+    // ═══ DATA: Persistent Readiness Checklist ═════════════════════════════════
+    const CHECKLIST_DATA = [
+      { id: `chk1`, title: `1. Sosialisasi definisi & contoh vs non-contoh di bulan pertama`, meta: `Siswa, santri, staf, dan wali murid memahami 3 syarat bullying serta cara melapor.` },
+      { id: `chk2`, title: `2. Satgas lintas peran terbentuk dengan keterlibatan pimpinan`, meta: `Ada kepala sekolah/pengasuh, guru/ustadz, BK, dan pengawas asrama yang rapat rutin 2 mingguan.` },
+      { id: `chk3`, title: `3. Survei iklim & pemetaan zona rawan sudah dilakukan`, meta: `Lorong, tangga, kamar mandi, ruang ganti, asrama, luar masjid, dan ruang digital terpetakan.` },
+      { id: `chk4`, title: `4. Kanal pelaporan Lisan, Teridentifikasi, & Anonim (QR) tersedia`, meta: `Seluruh staf termasuk petugas non-ajar sudah dilatih menerima laporan dengan menjaga kerahasiaan.` },
+      { id: `chk5`, title: `5. Tenggat investigasi ≤ 2 hari mulai & ≤ 10 hari selesai diterapkan`, meta: `Prosedur wawancara terpisah 12 poin di ruangan tertutup berjalan konsisten.` },
+      { id: `chk6`, title: `6. Konsekuensi restoratif & program apresiasi kebaikan berjalan`, meta: `Ada kegiatan mingguan “Tertangkap Berbuat Baik” serta pembinaan empati alih-alih pembiaran.` },
+      { id: `chk7`, title: `7. Ruang aman dialog & penguatan saksi aktif tersedia bagi pelajar`, meta: `Ikrar kelas/asrama terpasang dan siswa/santri dilatih membela korban serta menolak gosip.` },
+      { id: `chk8`, title: `8. Formulir Keputusan & Tindak Lanjut (Follow-Up) diarsipkan aman`, meta: `Satgas mengevaluasi ulang korban dan pelaku untuk memastikan perundungan berhenti permanen.` }
+    ];
+
+    // ═══ STATE ════════════════════════════════════════════════════════════════
+    const appState = {
+      checkedIds: [],
+      activeCaseIdx: 0,
+      activeFlowStep: 0
+    };
+
+    // ═══ PERSISTENCE (Gemini Notebook Shim API) ═══════════════════════════════
+    async function loadPersistedState() {
+      if (window.notebookAppApi && typeof window.notebookAppApi.getAppState === `function`) {
+        try {
+          const saved = await window.notebookAppApi.getAppState();
+          if (saved && typeof saved === `object`) {
+            if (Array.isArray(saved.checkedIds)) {
+              appState.checkedIds = saved.checkedIds.filter((id) => typeof id === `string`);
+            }
+            if (typeof saved.activeCaseIdx === `number` && saved.activeCaseIdx >= 0 && saved.activeCaseIdx < CASE_STUDIES.length) {
+              appState.activeCaseIdx = saved.activeCaseIdx;
+            }
+            if (typeof saved.activeFlowStep === `number` && saved.activeFlowStep >= 0 && saved.activeFlowStep < FLOW_STEPS.length) {
+              appState.activeFlowStep = saved.activeFlowStep;
+            }
+          }
+        } catch (err) {
+          // Graceful fallback when running outside host
+        }
+      }
+      renderChecklist();
+      selectCase(appState.activeCaseIdx, false);
+      selectFlowStep(appState.activeFlowStep, false);
+      if (window.notebookAppApi && typeof window.notebookAppApi.notifyAppReady === `function`) {
+        window.notebookAppApi.notifyAppReady();
+      }
+    }
+
+    async function savePersistedState() {
+      if (window.notebookAppApi && typeof window.notebookAppApi.setAppState === `function`) {
+        try {
+          await window.notebookAppApi.setAppState({
+            checkedIds: appState.checkedIds,
+            activeCaseIdx: appState.activeCaseIdx,
+            activeFlowStep: appState.activeFlowStep
+          });
+        } catch (err) {
+          // Graceful fallback
+        }
+      }
+    }
+
+    // ═══ SCROLLYTELLING ENGINE ════════════════════════════════════════════════
+    const stepsEl = document.getElementById(`steps`);
+    if (stepsEl) {
+      STEPS.forEach((s, i) => {
+        stepsEl.insertAdjacentHTML(`beforeend`,
+          `<div class="step" data-step="${i}">` +
+            `<article class="step-card">` +
+              `<div class="step-idx">Tahap ${i + 1} dari ${STEPS.length}</div>` +
+              `<h3>${s.title}</h3>` +
+              `<p>${s.body}</p>` +
+              `<div class="step-highlight">${s.highlight}</div>` +
+            `</article>` +
+          `</div>`
+        );
+      });
+    }
+
+    function renderGraphic(i) {
+      const idx = Math.max(0, Math.min(STEPS.length - 1, i));
+      for (let k = 0; k < STEPS.length; k++) {
+        const layer = document.getElementById(`layer-${k}`);
+        if (layer) {
+          if (k === idx) {
+            layer.classList.add(`is-shown`);
+          } else {
+            layer.classList.remove(`is-shown`);
+          }
+        }
+      }
+      const meta = BOARD_META[idx];
+      const titleEl = document.getElementById(`scrollyBoardTitle`);
+      const chipEl = document.getElementById(`scrollyBoardChip`);
+      const fillEl = document.getElementById(`scrollyProgressFill`);
+      const capEl = document.getElementById(`scrollyBoardCaption`);
+      if (meta) {
+        if (titleEl) titleEl.textContent = meta.title;
+        if (chipEl) {
+          chipEl.textContent = meta.chip;
+          chipEl.setAttribute(`data-status`, meta.status);
+        }
+        if (fillEl) fillEl.style.width = `${((idx + 1) / STEPS.length) * 100}%`;
+        if (capEl) capEl.innerHTML = meta.cap;
+      }
+    }
+
+    renderGraphic(0);
+
+    const stepNodes = document.querySelectorAll(`.scrolly .step`);
+    function activate(i) {
+      stepNodes.forEach((n) => n.classList.remove(`is-active`));
+      if (stepNodes[i]) stepNodes[i].classList.add(`is-active`);
+      renderGraphic(i);
+    }
+    if (stepNodes.length > 0) {
+      activate(0);
+    }
+
+    if (window.scrollama) {
+      const sc = scrollama();
+      sc.setup({ step: `.scrolly .step`, offset: 0.55 }).onStepEnter(({ index }) => activate(index));
+      window.addEventListener(`resize`, sc.resize);
+    } else {
+      const io = new IntersectionObserver((entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            const stepNum = Number(entry.target.getAttribute(`data-step`));
+            if (!Number.isNaN(stepNum)) activate(stepNum);
+          }
+        });
+      }, { rootMargin: `-45% 0px -45% 0px`, threshold: 0 });
+      stepNodes.forEach((n) => io.observe(n));
+    }
+
+    // ═══ INTERACTIVE 1: 3-Criteria Evaluator ══════════════════════════════════
+    function evaluateCriteria() {
+      const chkPower = document.getElementById(`chk-power`);
+      const chkRepeat = document.getElementById(`chk-repeat`);
+      const chkIntent = document.getElementById(`chk-intent`);
+      const capSelect = document.getElementById(`powerCapitalSelect`);
+
+      const rowPower = document.getElementById(`row-power`);
+      const rowRepeat = document.getElementById(`row-repeat`);
+      const rowIntent = document.getElementById(`row-intent`);
+
+      const hasPower = !!(chkPower && chkPower.checked);
+      const hasRepeat = !!(chkRepeat && chkRepeat.checked);
+      const hasIntent = !!(chkIntent && chkIntent.checked);
+      const capital = capSelect ? capSelect.value : `none`;
+
+      if (rowPower) rowPower.classList.toggle(`is-checked`, hasPower);
+      if (rowRepeat) rowRepeat.classList.toggle(`is-checked`, hasRepeat);
+      if (rowIntent) rowIntent.classList.toggle(`is-checked`, hasIntent);
+
+      const box = document.getElementById(`verdictBox`);
+      const chip = document.getElementById(`verdictChip`);
+      const title = document.getElementById(`verdictTitle`);
+      const desc = document.getElementById(`verdictDesc`);
+      if (!box || !chip || !title || !desc) return;
+
+      const count = (hasPower ? 1 : 0) + (hasRepeat ? 1 : 0) + (hasIntent ? 1 : 0);
+
+      if (count === 0) {
+        box.setAttribute(`data-status`, `ok`);
+        chip.setAttribute(`data-status`, `info`);
+        chip.textContent = `Menunggu Input`;
+        title.textContent = `Belum Ada Kriteria Bullying yang Terpenuhi`;
+        desc.textContent = `Jika kejadian murni kecelakaan tanpa ketimpangan kuasa maupun pengulangan, selesaikan dengan klarifikasi dan pendidikan empati.`;
+      } else if (hasPower && hasRepeat && hasIntent) {
+        box.setAttribute(`data-status`, `alert`);
+        chip.setAttribute(`data-status`, `alert`);
+        chip.textContent = `Bullying Terkonfirmasi (3/3 Kriteria)`;
+        title.textContent = `Aktifkan Protokol Penanganan 5 Langkah`;
+        const capNote = capital !== `none` ? ` Dominasi teridentifikasi melalui Modal ${capital}.` : ``;
+        desc.textContent = `Ketiga syarat mutlak terpenuhi.${capNote} Satgas wajib memulai investigasi dalam ≤ 2 hari sekolah, mewawancarai pihak secara terpisah, dan menuntaskan dalam ≤ 10 hari sekolah.`;
+      } else {
+        box.setAttribute(`data-status`, `warn`);
+        chip.setAttribute(`data-status`, `warn`);
+        chip.textContent = `Konflik / Pelanggaran Non-Bullying (${count}/3 Kriteria)`;
+        title.textContent = `Bukan Kategori Bullying, Namun Tetap Perlu Pembinaan`;
+        desc.textContent = `Karena belum memenuhi ketiga syarat sekaligus, kejadian dicatat sebagai konflik sebaya atau pelanggaran tata tertib biasa. Tetap beri konsekuensi edukatif, mediasi, serta pantau agar tidak berkembang menjadi pengulangan.`;
+      }
+    }
+
+    // ═══ INTERACTIVE 2: Case Studies Explorer ═════════════════════════════════
+    function selectCase(index, persist) {
+      const idx = Math.max(0, Math.min(CASE_STUDIES.length - 1, index));
+      appState.activeCaseIdx = idx;
+
+      const btns = document.querySelectorAll(`.case-tabs .btn-pill`);
+      btns.forEach((b, i) => {
+        b.classList.toggle(`is-selected`, i === idx);
+      });
+
+      const c = CASE_STUDIES[idx];
+      const nonTitle = document.getElementById(`nonExTitle`);
+      const nonBody = document.getElementById(`nonExBody`);
+      const nonReason = document.getElementById(`nonExReason`);
+      const exTitle = document.getElementById(`exTitle`);
+      const exBody = document.getElementById(`exBody`);
+      const exReason = document.getElementById(`exReason`);
+
+      if (nonTitle) nonTitle.textContent = c.nonTitle;
+      if (nonBody) nonBody.textContent = c.nonBody;
+      if (nonReason) nonReason.textContent = c.nonReason;
+      if (exTitle) exTitle.textContent = c.exTitle;
+      if (exBody) exBody.textContent = c.exBody;
+      if (exReason) exReason.textContent = c.exReason;
+
+      if (persist) savePersistedState();
+    }
+
+    // ═══ INTERACTIVE 3: 5-Step Flow Selector ══════════════════════════════════
+    function selectFlowStep(index, persist) {
+      const idx = Math.max(0, Math.min(FLOW_STEPS.length - 1, index));
+      appState.activeFlowStep = idx;
+
+      const btns = document.querySelectorAll(`.flow-steps-bar .flow-node-btn`);
+      btns.forEach((b, i) => {
+        b.classList.toggle(`is-active`, i === idx);
+      });
+
+      for (let i = 0; i < FLOW_STEPS.length; i++) {
+        const rect = document.getElementById(`svgFlowRect${i}`);
+        const num = document.getElementById(`svgFlowNum${i}`);
+        const lbl = document.getElementById(`svgFlowLbl${i}`);
+        if (rect && num && lbl) {
+          if (i === idx) {
+            rect.setAttribute(`fill`, `var(--primary)`);
+            rect.setAttribute(`stroke`, `var(--primary)`);
+            num.setAttribute(`fill`, `var(--on-primary)`);
+            lbl.setAttribute(`fill`, `var(--on-primary)`);
+          } else {
+            rect.setAttribute(`fill`, `var(--background)`);
+            rect.setAttribute(`stroke`, `var(--outline-variant)`);
+            num.setAttribute(`fill`, `var(--primary)`);
+            lbl.setAttribute(`fill`, `var(--on-surface)`);
+          }
+        }
+      }
+
+      const step = FLOW_STEPS[idx];
+      const tagEl = document.getElementById(`flowDetailTag`);
+      const titleEl = document.getElementById(`flowDetailTitle`);
+      const sumEl = document.getElementById(`flowDetailSummary`);
+      const listEl = document.getElementById(`flowDetailBullets`);
+      const actEl = document.getElementById(`flowDetailActors`);
+      const slaEl = document.getElementById(`flowDetailSla`);
+      const formEl = document.getElementById(`flowDetailForms`);
+
+      if (tagEl) tagEl.textContent = step.tag;
+      if (titleEl) titleEl.textContent = step.title;
+      if (sumEl) sumEl.textContent = step.summary;
+      if (actEl) actEl.textContent = step.actors;
+      if (slaEl) slaEl.textContent = step.sla;
+      if (formEl) formEl.textContent = step.forms;
+      if (listEl) {
+        listEl.innerHTML = step.bullets.map((b) => `<li>${b}</li>`).join(``);
+      }
+
+      if (persist) savePersistedState();
+    }
+
+    // ═══ INTERACTIVE 4: Role Filter for B5 Guidance Cards ═════════════════════
+    function filterRoleCards(role, btnEl) {
+      const pills = document.querySelectorAll(`.filter-bar .btn-pill`);
+      pills.forEach((p) => {
+        p.classList.remove(`is-selected`);
+        p.setAttribute(`aria-pressed`, `false`);
+      });
+      if (btnEl) {
+        btnEl.classList.add(`is-selected`);
+        btnEl.setAttribute(`aria-pressed`, `true`);
+      }
+
+      const cards = document.querySelectorAll(`#b5CardsGrid .b5-card`);
+      cards.forEach((card) => {
+        const cardRole = card.getAttribute(`data-role`);
+        if (role === `all` || cardRole === role) {
+          card.classList.remove(`is-hidden`);
+        } else {
+          card.classList.add(`is-hidden`);
+        }
+      });
+    }
+
+    // ═══ INTERACTIVE 5: Readiness Checklist (Persisted) ═══════════════════════
+    function renderChecklist() {
+      const container = document.getElementById(`checklistContainer`);
+      if (!container) return;
+
+      container.innerHTML = CHECKLIST_DATA.map((item) => {
+        const isChecked = appState.checkedIds.includes(item.id);
+        return `<label class="check-item ${isChecked ? `is-done` : ``}">` +
+          `<input type="checkbox" ${isChecked ? `checked` : ``} onchange="toggleChecklistItem('${item.id}', this.checked)">` +
+          `<span>` +
+            `<span class="check-item-title">${item.title}</span>` +
+            `<span class="check-item-meta">${item.meta}</span>` +
+          `</span>` +
+        `</label>`;
+      }).join(``);
+
+      const doneCount = appState.checkedIds.length;
+      const total = CHECKLIST_DATA.length;
+      const pct = Math.round((doneCount / total) * 100);
+
+      const sumEl = document.getElementById(`readinessSummaryText`);
+      const chipEl = document.getElementById(`readinessStatusChip`);
+      const barEl = document.getElementById(`readinessBarFill`);
+      const noteEl = document.getElementById(`checklistStatusNote`);
+
+      if (sumEl) sumEl.textContent = `${doneCount} dari ${total} standar terpenuhi (${pct}%)`;
+      if (barEl) {
+        barEl.style.width = `${pct}%`;
+        barEl.classList.toggle(`is-target`, pct >= 75);
+      }
+      if (chipEl) {
+        if (pct === 100) {
+          chipEl.setAttribute(`data-status`, `ok`);
+          chipEl.textContent = `Sistem Siap Penuh`;
+        } else if (pct >= 50) {
+          chipEl.setAttribute(`data-status`, `info`);
+          chipEl.textContent = `Berjalan Sebagian`;
+        } else {
+          chipEl.setAttribute(`data-status`, `warn`);
+          chipEl.textContent = `Perlu Persiapan Awal`;
+        }
+      }
+      if (noteEl) {
+        if (doneCount === 0) {
+          noteEl.textContent = `Mulai dengan mencentang standar pertama yang sudah dimiliki sekolah atau pesantren Anda.`;
+        } else if (doneCount < total) {
+          noteEl.textContent = `Progres tersimpan otomatis. Lanjutkan pemenuhan ${total - doneCount} standar tersisa bersama Satgas.`;
+        } else {
+          noteEl.textContent = `Seluruh 8 standar inti terpenuhi. Lakukan evaluasi rutin dua mingguan bersama Satgas.`;
+        }
+      }
+    }
+
+    function toggleChecklistItem(id, checked) {
+      if (checked) {
+        if (!appState.checkedIds.includes(id)) {
+          appState.checkedIds.push(id);
+        }
+      } else {
+        appState.checkedIds = appState.checkedIds.filter((item) => item !== id);
+      }
+      const resetBtn = document.getElementById(`resetChecklistBtn`);
+      if (resetBtn) {
+        resetBtn.dataset.armed = `false`;
+        resetBtn.textContent = `Reset Checklist`;
+      }
+      renderChecklist();
+      savePersistedState();
+    }
+
+    function handleResetChecklist(btn) {
+      if (!btn) return;
+      if (btn.dataset.armed !== `true`) {
+        btn.dataset.armed = `true`;
+        btn.textContent = `Klik lagi untuk mengosongkan`;
+        return;
+      }
+      btn.dataset.armed = `false`;
+      btn.textContent = `Reset Checklist`;
+      appState.checkedIds = [];
+      renderChecklist();
+      savePersistedState();
+    }
+
+    // ═══ INITIALIZE ═══════════════════════════════════════════════════════════
+    evaluateCriteria();
+    selectCase(0, false);
+    selectFlowStep(0, false);
+    renderChecklist();
+    loadPersistedState();
+  </script>
+</body>
+</html>
