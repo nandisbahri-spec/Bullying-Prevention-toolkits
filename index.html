@@ -1131,19 +1131,24 @@
 
         <div class="metrics-grid" aria-label="Ringkasan angka kunci">
           <article class="status-card" data-status="alert">
-            <div class="metric-label">Prevalensi Sekolah</div>
-            <div class="metric-value">1 dari 3–4</div>
-            <p class="metric-caption is-alert">Siswa melaporkan pernah dirundung di sekolah; 25%+ mengalami perundungan siber berulang.</p>
+            <div class="metric-label">Prevalensi di Indonesia (PISA)</div>
+            <div class="metric-value">24%</div>
+            <p class="metric-caption is-alert">Siswa mengalami perundungan beberapa kali dalam sebulan; di atas rata-rata negara OECD (20%).</p>
           </article>
           <article class="status-card" data-status="alert">
-            <div class="metric-label">Kerentanan Identitas</div>
-            <div class="metric-value">50%–80%</div>
-            <p class="metric-caption is-alert">Pelajar Muslim dalam survei regional mengalami ejekan verbal; separuhnya di depan staf sekolah.</p>
+            <div class="metric-label">Kekerasan di Sekolah (JPPI)</div>
+            <div class="metric-value">285 → 641</div>
+            <p class="metric-caption is-alert">Kasus kekerasan di satuan pendidikan naik dari 2023 ke 2025; perundungan sekitar 22%–31% di antaranya.</p>
           </article>
-          <article class="status-card" data-status="info">
-            <div class="metric-label">Peran Penentu</div>
-            <div class="metric-value">56% Saksi</div>
-            <p class="metric-caption">Mayoritas siswa bukan pelaku atau korban; keberanian saksi memutus pembiaran.</p>
+          <article class="status-card" data-status="warn">
+            <div class="metric-label">Berani Melapor</div>
+            <div class="metric-value">13,54%</div>
+            <p class="metric-caption">Dari 36,31% siswa yang berpotensi mengalami perundungan (Kemendikbudristek).</p>
+          </article>
+          <article class="status-card" data-status="warn">
+            <div class="metric-label">Kesenjangan Persepsi (UNICEF)</div>
+            <div class="metric-value">87% vs 9%</div>
+            <p class="metric-caption">Guru merasa serius menangani aduan, tetapi hanya 9% siswa yang merasakannya demikian.</p>
           </article>
           <article class="status-card" data-status="ok">
             <div class="metric-label">Dampak Pencegahan</div>
@@ -1181,40 +1186,44 @@
                   <!-- Shared Reference Grid Backdrop -->
                   <rect x="0" y="0" width="560" height="360" rx="8" fill="var(--background)" />
 
-                  <!-- LAYER 0: Prevalence & Risk Gap -->
+                  <!-- LAYER 0: Prevalensi & Kesenjangan Pelaporan di Indonesia -->
                   <g id="layer-0" class="scrolly-layer is-shown">
-                    <text x="20" y="28" font-family="var(--font-headline)" font-size="14" font-weight="800" fill="var(--on-surface)">Perbandingan Laporan Kejadian &amp; Dampak Harian</text>
-                    <text x="20" y="46" font-family="var(--font-body)" font-size="11.5" fill="var(--on-surface-variant)">Area hijau menandai zona sasaran aman yang dikejar oleh sistem pencegahan</text>
+                    <text x="20" y="28" font-family="var(--font-headline)" font-size="14" font-weight="800" fill="var(--on-surface)">Potret Perundungan di Indonesia: Prevalensi &amp; Pelaporan</text>
+                    <text x="20" y="46" font-family="var(--font-body)" font-size="11.5" fill="var(--on-surface-variant)">Area hijau menandai rata-rata negara OECD (20%) sebagai pembanding</text>
 
-                    <!-- Target safe band -->
-                    <rect x="20" y="64" width="110" height="248" fill="var(--range-band-fill)" rx="4" />
-                    <line x1="130" y1="64" x2="130" y2="312" stroke="var(--tertiary)" stroke-width="1.5" stroke-dasharray="4 4" />
-                    <text x="26" y="79" font-family="var(--font-label)" font-size="10" font-weight="700" fill="var(--secondary)">ZONA SASARAN AMAN</text>
+                    <!-- OECD reference band -->
+                    <rect x="20" y="64" width="96" height="232" fill="var(--range-band-fill)" rx="4" />
+                    <line x1="116" y1="64" x2="116" y2="296" stroke="var(--tertiary)" stroke-width="1.5" stroke-dasharray="4 4" />
+                    <text x="24" y="77" font-family="var(--font-label)" font-size="10" font-weight="700" fill="var(--secondary)">OECD 20%</text>
 
-                    <!-- Horizontal bars -->
-                    <text x="20" y="108" font-family="var(--font-label)" font-size="11.5" font-weight="700" fill="var(--on-surface)">Siswa umum pernah dirundung (1 dari 3–4)</text>
-                    <rect x="20" y="116" width="480" height="14" rx="3" fill="var(--surface-container-low)" />
-                    <rect x="20" y="116" width="144" height="14" rx="3" fill="var(--data-1)" />
-                    <text x="172" y="127" font-family="var(--font-label)" font-size="11.5" font-weight="800" fill="var(--on-surface)">25%–33%</text>
+                    <text x="20" y="96" font-family="var(--font-label)" font-size="11.5" font-weight="700" fill="var(--on-surface)">Siswa Indonesia dirundung beberapa kali/bulan (PISA)</text>
+                    <rect x="20" y="104" width="480" height="12" rx="3" fill="var(--surface-container-low)" />
+                    <rect x="20" y="104" width="115" height="12" rx="3" fill="var(--data-1)" />
+                    <text x="143" y="114" font-family="var(--font-label)" font-size="11.5" font-weight="800" fill="var(--on-surface)">24%</text>
+                    <text x="20" y="138" font-family="var(--font-label)" font-size="11.5" font-weight="700" fill="var(--on-surface)">Berpotensi mengalami perundungan (Kemendikbudristek)</text>
+                    <rect x="20" y="146" width="480" height="12" rx="3" fill="var(--surface-container-low)" />
+                    <rect x="20" y="146" width="174" height="12" rx="3" fill="var(--data-4)" />
+                    <text x="202" y="156" font-family="var(--font-label)" font-size="11.5" font-weight="800" fill="var(--on-surface)">36,31%</text>
+                    <text x="20" y="180" font-family="var(--font-label)" font-size="11.5" font-weight="700" fill="var(--on-surface)">Berani melapor dari yang mengalami</text>
+                    <rect x="20" y="188" width="480" height="12" rx="3" fill="var(--surface-container-low)" />
+                    <rect x="20" y="188" width="65" height="12" rx="3" fill="var(--data-3)" />
+                    <text x="93" y="198" font-family="var(--font-label)" font-size="11.5" font-weight="800" fill="var(--on-warning-container)">13,54%</text>
+                    <text x="20" y="222" font-family="var(--font-label)" font-size="11.5" font-weight="700" fill="var(--on-surface)">Anak muda 14–24 th pernah dirundung daring (U-Report UNICEF)</text>
+                    <rect x="20" y="230" width="480" height="12" rx="3" fill="var(--surface-container-low)" />
+                    <rect x="20" y="230" width="216" height="12" rx="3" fill="var(--error)" />
+                    <text x="244" y="240" font-family="var(--font-label)" font-size="11.5" font-weight="800" fill="var(--error)">45%</text>
 
-                    <text x="20" y="156" font-family="var(--font-label)" font-size="11.5" font-weight="700" fill="var(--on-surface)">Siswa menyaksikan langsung perundungan</text>
-                    <rect x="20" y="164" width="480" height="14" rx="3" fill="var(--surface-container-low)" />
-                    <rect x="20" y="164" width="268" height="14" rx="3" fill="var(--data-4)" />
-                    <text x="296" y="175" font-family="var(--font-label)" font-size="11.5" font-weight="800" fill="var(--on-surface)">56%</text>
+                    <text x="20" y="264" font-family="var(--font-label)" font-size="11.5" font-weight="700" fill="var(--on-surface)">Merasa penanganan serius: guru vs siswa (UNICEF)</text>
+                    <rect x="20" y="270" width="480" height="7" rx="3" fill="var(--surface-container-low)" />
+                    <rect x="20" y="270" width="418" height="7" rx="3" fill="var(--tertiary)" />
+                    <text x="446" y="277" font-family="var(--font-label)" font-size="10.5" font-weight="800" fill="var(--secondary)">Guru 87%</text>
+                    <rect x="20" y="280" width="480" height="7" rx="3" fill="var(--surface-container-low)" />
+                    <rect x="20" y="280" width="43" height="7" rx="3" fill="var(--error)" />
+                    <text x="71" y="287" font-family="var(--font-label)" font-size="10.5" font-weight="800" fill="var(--error)">Siswa 9%</text>
 
-                    <text x="20" y="204" font-family="var(--font-label)" font-size="11.5" font-weight="700" fill="var(--on-surface)">Pelajar Muslim (survei regional) alami pelecehan</text>
-                    <rect x="20" y="212" width="480" height="14" rx="3" fill="var(--surface-container-low)" />
-                    <rect x="20" y="212" width="336" height="14" rx="3" fill="var(--error)" />
-                    <text x="364" y="223" font-family="var(--font-label)" font-size="11.5" font-weight="800" fill="var(--error)">50%–80%</text>
-
-                    <text x="20" y="252" font-family="var(--font-label)" font-size="11.5" font-weight="700" fill="var(--on-surface)">Insiden penembakan sekolah terkait perundungan</text>
-                    <rect x="20" y="260" width="480" height="14" rx="3" fill="var(--surface-container-low)" />
-                    <rect x="20" y="260" width="360" height="14" rx="3" fill="var(--data-3)" />
-                    <text x="388" y="271" font-family="var(--font-label)" font-size="11.5" font-weight="800" fill="var(--on-warning-container)">75%</text>
-
-                    <rect x="20" y="294" width="520" height="44" rx="6" fill="var(--error-container)" />
-                    <text x="32" y="314" font-family="var(--font-headline)" font-size="12" font-weight="800" fill="var(--error)">160.000 anak membolos setiap hari karena takut diintimidasi</text>
-                    <text x="32" y="330" font-family="var(--font-body)" font-size="11" fill="var(--on-surface)">15% ketidakhadiran sekolah &amp; 1 dari 10 kasus putus sekolah dipicu perundungan berulang.</text>
+                    <rect x="20" y="298" width="520" height="44" rx="6" fill="var(--error-container)" />
+                    <text x="32" y="316" font-family="var(--font-headline)" font-size="11.5" font-weight="800" fill="var(--error)">KPAI 2023: ± 3.800 kasus perundungan, ± 1.478 di sekolah &amp; pesantren</text>
+                    <text x="32" y="332" font-family="var(--font-body)" font-size="11" fill="var(--on-surface)">JPPI: kekerasan di satuan pendidikan 285 (2023) → 573 (2024) → 641 (2025).</text>
                   </g>
 
                   <!-- LAYER 1: 3 Components + 5 Power Capitals -->
@@ -1466,7 +1475,7 @@
                 </svg>
               </div>
               <p class="board-caption" id="scrollyBoardCaption">
-                <strong>Ringkasan visual:</strong> Kesenjangan prevalensi menunjukkan kelompok minoritas dan pelajar beridentitas terlihat menanggung risiko ejekan hingga 2–3 kali lipat.
+                <strong>Ringkasan visual:</strong> Sekitar 1 dari 4 siswa Indonesia dirundung secara rutin, tetapi hanya sebagian kecil yang berani melapor dan sedikit siswa yang merasa aduan ditangani serius.
               </p>
             </div>
           </figure>
@@ -1912,7 +1921,7 @@
             <span class="kicker">Bagian 06 · Daftar Periksa Kesiapan &amp; Lampiran Instrumen</span>
             <h2 class="section-heading">Audit Kesiapan Sekolah atau Pondok Pesantren Anda</h2>
             <p>
-              Tandai komponen yang sudah berjalan di lembaga Anda. Progres checklist ini tersimpan otomatis selama sesi Anda di ruang kerja ini dan dapat direset kapan saja.
+              Tandai komponen yang sudah berjalan di lembaga Anda. Centangan hanya berlaku selama halaman ini terbuka; jika halaman dimuat ulang, checklist kembali kosong. Tangkap layar hasilnya bila ingin menyimpannya.
             </p>
           </div>
 
@@ -1989,6 +1998,7 @@
             Seluruh data prevalensi, prinsip pendidikan keluarga-masjid, definisi operasional, dan prosedur investigasi 2–10 hari dalam panduan visual ini disusun berdasarkan dokumen sumber berikut:
           </p>
           <ul class="source-list">
+            <li><strong>Data Indonesia (bagian pembuka):</strong> OECD PISA; Komisi Perlindungan Anak Indonesia (KPAI, 2023); Jaringan Pemantau Pendidikan Indonesia (JPPI, 2023–2025); Survei Kemendikbudristek; serta UNICEF Indonesia (jajak pendapat U-Report dan riset persepsi guru–siswa). Angka dihimpun dari ringkasan riset dan pemberitaan; rujuk laporan aslinya untuk kutipan akademik.</li>
             <li><strong>Bullying Prevention Guide (For Parents, Teachers, School Administrators &amp; Community Members)</strong> — Islamic Center of Greater Cincinnati’s Muslim Mothers Against Violence (MMAV) dan Islamic Networks Group (ING).</li>
             <li><strong>Bullying Prevention Toolkit</strong> — Wisconsin Department of Public Instruction (Jessica Frain &amp; Libby Strunz) bersama Dr. Chad Rose, Mizzou Ed Bully Prevention Lab, University of Missouri (merujuk definisi CDC Gladden dkk., 2014 serta domain NCES, 2022).</li>
             <li><strong>Handbook of Bullying in Schools: An International Perspective</strong> — disunting oleh Shane R. Jimerson, Susan M. Swearer, dan Dorothy L. Espelage (2010), mencakup riset lintas negara oleh Olweus (1993), Nansel dkk. (2001), dan Merrell dkk. (2008).</li>
@@ -2004,8 +2014,8 @@
     const STEPS = [
       {
         title: `1. Realita Tersembunyi di Ruang Belajar`,
-        body: `Survei menunjukkan 1 dari 3 hingga 4 siswa pernah dirundung di sekolah, dan 160.000 anak absen setiap hari karena rasa takut. Bagi siswa Muslim atau minoritas yang tampak berbeda, survei regional mencatat 50%–80% mengalami ejekan—separuhnya terjadi tepat di hadapan guru atau staf yang belum terlatih merespons.`,
-        highlight: `Temuan kunci: 56% pelajar pernah menjadi saksi, menjadikan penguatan saksi sebagai titik balik pencegahan.`
+        body: `Data internasional dan nasional menunjukkan perundungan di sekolah Indonesia masih tinggi dan cenderung meningkat. Studi PISA mencatat 24% siswa Indonesia dirundung beberapa kali dalam sebulan (rata-rata OECD 20%), sedangkan JPPI mencatat kasus kekerasan di satuan pendidikan naik dari 285 (2023) menjadi 641 (2025). Survei Kemendikbudristek menemukan 36,31% siswa berpotensi mengalami perundungan, tetapi hanya 13,54% yang berani melapor.`,
+        highlight: `Temuan kunci: 87% guru merasa telah menangani aduan secara serius, namun hanya 9% siswa yang merasakannya demikian.`
       },
       {
         title: `2. Tiga Syarat Mutlak Definisi Bullying`,
@@ -2035,7 +2045,7 @@
     ];
 
     const BOARD_META = [
-      { title: `Fase 1 / 6 · Realitas & Risiko Tersembunyi`, chip: `Peringatan Dini`, status: `alert`, cap: `<strong>Ringkasan visual:</strong> Pelajar minoritas dan kelompok rentan menghadapi risiko ejekan verbal hingga 2–3 kali lipat, memicu 15% ketidakhadiran sekolah.` },
+      { title: `Fase 1 / 6 · Realitas & Risiko Tersembunyi`, chip: `Peringatan Dini`, status: `alert`, cap: `<strong>Ringkasan visual:</strong> Sekitar 1 dari 4 siswa Indonesia dirundung secara rutin, tetapi hanya sebagian kecil yang berani melapor dan sedikit siswa yang merasa aduan ditangani serius.` },
       { title: `Fase 2 / 6 · Tiga Pilar Definisi & 5 Modal Kuasa`, chip: `Kerangka Diagnostik`, status: `info`, cap: `<strong>Ringkasan visual:</strong> Bullying terjadi di irisan Ketimpangan Kuasa + Pengulangan + Niat Menyakiti, mencakup 5 jenis modal kekuatan.` },
       { title: `Fase 3 / 6 · Lima Wujud & Zona Rawan Sekolah/Asrama`, chip: `Peta Risiko`, status: `warn`, cap: `<strong>Ringkasan visual:</strong> Perundungan berpindah ke lorong, kamar mandi, asrama, luar masjid, dan ruang digital saat pengawasan melemah.` },
       { title: `Fase 4 / 6 · Satgas Kolaboratif & Integrasi SEL`, chip: `Pencegahan Aktif`, status: `info`, cap: `<strong>Ringkasan visual:</strong> Langkah 1–2 membangun Satgas lintas unsur pimpinan, guru, BK, dan musyrif yang rutin berkoordinasi tiap 2 minggu.` },
@@ -2488,7 +2498,7 @@
         if (doneCount === 0) {
           noteEl.textContent = `Mulai dengan mencentang standar pertama yang sudah dimiliki sekolah atau pesantren Anda.`;
         } else if (doneCount < total) {
-          noteEl.textContent = `Progres tersimpan otomatis. Lanjutkan pemenuhan ${total - doneCount} standar tersisa bersama Satgas.`;
+          noteEl.textContent = `Lanjutkan pemenuhan ${total - doneCount} standar tersisa bersama Satgas. Tangkap layar bila ingin menyimpan hasilnya.`;
         } else {
           noteEl.textContent = `Seluruh 8 standar inti terpenuhi. Lakukan evaluasi rutin dua mingguan bersama Satgas.`;
         }
